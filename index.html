@@ -1208,5 +1208,18 @@ try{const r=await window.fetch('./holmes_grammar.tsv');if(!r.ok){$('lm').textCon
 try{localStorage.setItem('bse_pw',p)}catch(e){}$('lock').remove();window.__boot()}
 $('lf').onsubmit=e=>{e.preventDefault();unlock($('lp').value.trim())};
 addEventListener('load',()=>{let s;try{s=localStorage.getItem('bse_pw')}catch(e){}if(s)unlock(s)})})();</script>
+<script id="tts">(()=>{if(!('speechSynthesis' in window))return;let current=null;
+const stop=()=>{current=null;speechSynthesis.cancel()};
+function speak(text,btn){const same=current===btn;stop();if(same)return;current=btn;
+const parts=text.replace(/\(\s*\)/g,' blank ').match(/[^.!?;]+[.!?;]*["”’]?/g)||[text];
+const voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='en-US');
+parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='en-US';u.rate=0.9;if(voice)u.voice=voice;
+if(i===parts.length-1)u.onend=()=>{if(current===btn)current=null};speechSynthesis.speak(u)})}
+function add(){document.querySelectorAll('#main-content p.font-serif, #main-content h2.font-display, #word-sheet-card span.text-xl').forEach(el=>{
+if(el.dataset.tts)return;el.dataset.tts='1';const t=el.textContent.trim();if(!/^[^\u3040-\u30ff\u4e00-\u9fff]*[A-Za-z][^\u3040-\u30ff\u4e00-\u9fff]*$/.test(t))return;
+const b=document.createElement('button');b.type='button';b.textContent='🔊 読み上げ';b.style.cssText='display:inline-block;margin:6px 0;padding:6px 12px;border:1px solid #998;border-radius:8px;font-size:13px';
+b.onclick=e=>{e.stopPropagation();speak(el.textContent,b)};el.after(b)})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.textContent.startsWith('🔊'))stop()},true);
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})();</script>
 </body>
 </html>
