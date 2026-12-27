@@ -124,8 +124,9 @@ body{background:var(--brown)}
 #main-content:has(.menu)>div>*{margin:0!important}
 .menu{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;border-top:4px double var(--brown);border-bottom:4px double var(--brown)}
 .menu-row{flex:1;min-height:0;max-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.menu-row+.menu-row{border-top:2px dotted #9a8a6c}.menu-row:active{background:radial-gradient(ellipse,var(--gold),transparent 70%)}
-.menu-men{zoom:.8;line-height:1}.menu-label{display:flex;align-items:baseline;gap:10px;line-height:1.3}.menu-label b{font-size:18px;color:var(--brown)}.menu-label small{font-size:12px;color:#6d5630}</style></head>
+.menu-row:active{background:radial-gradient(ellipse,var(--gold),transparent 70%)}
+.menu-men{zoom:.8;line-height:1}.menu-label{display:flex;align-items:baseline;gap:10px;line-height:1.3}.menu-label b{font-size:18px;color:var(--brown)}.menu-label small{font-size:15px;color:#6d5630}</style><style>#main-content[data-size="sm"]>*:not(:has(.menu)){zoom:.9}#main-content[data-size="lg"]>*:not(:has(.menu)){zoom:1.18}
+#reader-tools>div:has(>#reader-progress-bar){display:none}</style></head>
 <body class="bg-[#14110E] min-h-screen flex items-center justify-center p-0 sm:p-4 font-serif text-tome-ink antialiased selection:bg-tome-brass/25 selection:text-tome-ink">
 
     <!-- 端末フレーム -->
@@ -221,7 +222,7 @@ body{background:var(--brown)}
             currentScreen: 'home',
             params: {},
             openAccordions: { '500': true, '600': false, '700': false, '900': false },
-            openBooks: { 'A Study in Scarlet': true },
+            openBooks: {},
             showChoices: true,
             questionOrder: 'sequential',
             showParagraphTranslation: true,
@@ -450,13 +451,16 @@ body{background:var(--brown)}
         }
 
         function convertGrammarRows(rows) {
-            return rows.filter(r => r.question).map((r, i) => {
+            const counts = {};
+                return rows.filter(r => r.question).map(r => {
+                const score = ((r.Score || '').match(/500|600|700|900/) || ['500'])[0];
+                counts[score] = (counts[score] || 0) + 1;
                 const options = [r.choiceA, r.choiceB, r.choiceC, r.choiceD];
                 const answerIdx = Math.max(0, 'ABCD'.indexOf(r.answer));
                 const ans = options[answerIdx];
                 const q = r.question.replace(/^\s*[“"]+|[”"]+\s*$/g, '');
                 return {
-                    id: `g_${r.QuestionID}`, score: '500', no: i + 1, term: r.lesson, pos: r.theme,
+                    id: `g_${r.QuestionID}`, score, no: counts[score], term: r.lesson, pos: r.theme,
                     questionSentence: q, options, answerIdx,
                     meaning: ans, explanation: r.explanation,
                     examples: [{ en: q.replace('()', ans), ja: r.translation }]
@@ -485,7 +489,7 @@ body{background:var(--brown)}
             }
             if (Object.keys(loadedLibrary).length > 0) {
                 state.booksLibrary = loadedLibrary;
-                state.openBooks[Object.keys(loadedLibrary)[0]] = true;
+                
                 if (state.currentScreen === 'books' || state.currentScreen === 'reader') render();
             }
 
@@ -677,6 +681,7 @@ body{background:var(--brown)}
             let list = [];
             if (filterType === 'mistakes') list = source.filter(item => (state.mistakes[mode] || []).includes(item.id));
             else if (filterType === 'checked') list = source.filter(item => (state.checked[mode] || []).includes(item.id));
+            else if (filterType === 'lesson') list = source.filter(item => item.id.startsWith(score + '-'));
             else list = getFilteredStudyItems(mode, score, startNo, endNo);
 
             if (list.length === 0) { showToast('この範囲の問題はまだ収録されていません'); return; }
@@ -892,6 +897,7 @@ body{background:var(--brown)}
             const main = document.getElementById('main-content');
             if (!main) return;
             updateChrome();
+            main.dataset.size = state.readerFontSize;
             const side = document.getElementById('side-bar');
             if (side) { side.style.display = state.currentScreen === 'reader' ? 'block' : 'none'; setTimeout(updateReaderScrollUI, 50); }
             const screen = state.currentScreen;
@@ -934,9 +940,9 @@ body{background:var(--brown)}
                     </div>
                 </div>
                 <div class="menu">
-                    <button onclick="navigate('category', { mode: 'vocab' })" class="menu-row"><span class="menu-men">${renderDancingMenWord('Vocabulary', '#2a1c10')}</span><span class="menu-label"><b>単語</b><small>Vocabulary</small></span></button>
-                    <button onclick="navigate('category', { mode: 'grammar' })" class="menu-row"><span class="menu-men">${renderDancingMenWord('Grammar', '#2a1c10')}</span><span class="menu-label"><b>文法</b><small>Grammar</small></span></button>
-                    <button onclick="navigate('books')" class="menu-row"><span class="menu-men">${renderDancingMenWord('Reading', '#2a1c10')}</span><span class="menu-label"><b>本を読む</b><small>Reading</small></span></button>
+                    <button onclick="navigate('category', { mode: 'vocab' })" class="menu-row"><span class="menu-men">${renderDancingMenWord('Vocabulary', '#2a1c10')}</span><span class="menu-label"><small>Vocabulary</small></span></button>
+                    <button onclick="navigate('category', { mode: 'grammar' })" class="menu-row"><span class="menu-men">${renderDancingMenWord('Grammar', '#2a1c10')}</span><span class="menu-label"><small>Grammar</small></span></button>
+                    <button onclick="navigate('books')" class="menu-row"><span class="menu-men">${renderDancingMenWord('Reading', '#2a1c10')}</span><span class="menu-label"><small>Reading</small></span></button>
                 </div>
             </div>`;
         }
@@ -974,27 +980,47 @@ body{background:var(--brown)}
                     </div>
                 </div>
                 <div class="rounded-xl p-4 bg-tome-vellum border border-tome-line">
-                        <b>本の文字サイズ</b>
+                        <b>文字サイズ</b>
                         <div style="display:flex;gap:8px;margin-top:8px">${[['sm','小'],['md','中'],['lg','大']].map(([k,t]) => `<button onclick="setReaderFontSize('${k}')" class="tool ${state.readerFontSize === k ? 'on' : ''}" style="flex:1">${t}</button>`).join('')}</div>
                     </div>
                     <div class="rounded-xl p-4 bg-tome-vellum border border-tome-line">
-                        <p style="font-size:12px">アプリの版：8</p><b>学習記録の引き継ぎ</b>
+                        <p style="font-size:12px">アプリの版：11</p><b>学習記録の引き継ぎ</b>
                         <textarea id="backup" rows="3" style="width:100%;font-size:16px;border:1px solid #998;margin:8px 0;background:#fff"></textarea>
                         <button class="tool" onclick="exportRecords()">記録をコピー</button> <button class="tool" onclick="importRecords()">貼り付けた記録を復元</button>
                     </div>
                 </div>`;
         }
 
+        function renderThemeScreen() {
+            const themes = new Map();
+            [...grammarItems].sort((a, b) => a.id.localeCompare(b.id)).forEach(x => {
+                if (!themes.has(x.pos)) themes.set(x.pos, new Map());
+                themes.get(x.pos).set(x.id.slice(0, x.id.lastIndexOf('-')), x.term);
+            });
+            const row = 'w-full bg-tome-paper rounded-lg px-4 py-3 border border-tome-line flex items-center text-left';
+            return `<div class="space-y-2.5 page-enter">
+                <button onclick="navigate('review', { mode: 'grammar' })" class="${row}"><b>復習</b></button>
+                ${[...themes].map(([theme, lessons], n) => {
+                    const open = state.openAccordions['t' + n];
+                    return `<div class="bg-tome-vellum rounded-xl border border-tome-line overflow-hidden">
+                        <button onclick="toggleScoreAccordion('t${n}')" class="w-full bg-tome-leather text-tome-paper p-4 text-left font-semibold text-lg">${theme}</button>
+                        ${open ? `<div class="p-2.5 space-y-1.5">${[...lessons].map(([key, lesson]) => `<button onclick="startStudySession('grammar', '${theme}', 'lesson', '${key}')" class="${row} font-jp text-sm">${lesson}</button>`).join('')}</div>` : ''}
+                    </div>`;
+                }).join('')}
+            </div>`;
+        }
+
         function renderCategoryScreen(mode) {
+            if (mode === 'grammar') return renderThemeScreen();
             const scores = ['500', '600', '700', '900'];
             const source = mode === 'vocab' ? vocabItems : grammarItems;
             return `<div class="space-y-2.5 page-enter">${scores.map(level => {
                 const isOpen = state.openAccordions[level];
                 const scoreCount = getFilteredStudyItems(mode, level, null, null).length;
                 return `<div class="bg-tome-vellum rounded-xl border border-tome-line shadow-xs overflow-hidden">
-                    <button onclick="toggleScoreAccordion('${level}')" class="w-full p-4 flex items-center justify-between text-left hover:bg-tome-parchment/40 transition">
+                    <button onclick="toggleScoreAccordion('${level}')" class="w-full bg-tome-leather text-tome-paper p-4 flex items-center justify-between text-left">
                         <div class="flex items-center gap-2.5">
-                            <span class="font-display font-semibold text-lg tracking-wide text-tome-ink">Score ${level}</span>
+                            <span class="font-display font-semibold text-lg tracking-wide">Score ${level}</span>
                             
                         </div>
                         <i data-lucide="chevron-down" class="w-4 h-4 text-tome-sepia transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
@@ -1003,8 +1029,8 @@ body{background:var(--brown)}
                         const [sStr, eStr] = range.split('〜');
                         const rangeCount = getFilteredStudyItems(mode, level, parseInt(sStr, 10), parseInt(eStr, 10)).length;
                         return `
-                        <button onclick="navigate('subrange', { mode: '${mode}', score: '${level}', range: '${range}' })" class="w-full bg-tome-vellum hover:bg-tome-parchment/70 active:scale-[0.99] transition rounded-lg px-3.5 py-2.5 border border-tome-line flex items-center justify-between">
-                            <span class="font-display font-medium text-base text-tome-ink">${range}</span>
+                        <button onclick="navigate('subrange', { mode: '${mode}', score: '${level}', range: '${range}' })" class="w-full bg-tome-paper active:scale-[0.99] transition rounded-lg px-4 py-3 border border-tome-line flex items-center justify-between">
+                            <span class="font-jp font-medium text-sm text-tome-ink">${range}</span>
                             <div class="flex items-center gap-2">
                                 
                                 <i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded"></i>
@@ -1024,10 +1050,10 @@ body{background:var(--brown)}
                     <div class="flex items-center gap-3"><i data-lucide="rotate-ccw" class="w-4 h-4 text-tome-brass"></i><span class="font-jp font-semibold text-base">復習</span></div>
                     <div class="flex items-center gap-2"><span class="font-display text-sm px-2 py-0.5 rounded bg-white/10 text-tome-paper">${totalReviewCount}</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-paper/70"></i></div>
                 </button>
-                <div class="grid grid-cols-2 gap-2">${chunks.map(c => {
+                <div class="bg-tome-vellum rounded-xl border border-tome-line p-2.5 space-y-1.5">${chunks.map(c => {
                     const cnt = getFilteredStudyItems(mode, score, c.s, c.e).length;
-                    return `<button onclick="startStudySession('${mode}', 'Score ${score} · ${c.label}', 'range', '${score}', ${c.s}, ${c.e})" class="${cnt === 0 ? 'bg-tome-parchment/45 border-tome-line/70 opacity-60' : 'bg-tome-vellum hover:bg-tome-parchment/70 border-tome-line active:scale-[0.99]'} transition rounded-xl p-3.5 border shadow-xs flex items-center justify-between text-left">
-                        <span class="font-display font-medium text-base text-tome-ink">${c.label}</span>
+                    return `<button onclick="startStudySession('${mode}', 'Score ${score} · ${c.label}', 'range', '${score}', ${c.s}, ${c.e})" class="w-full bg-tome-paper active:scale-[0.99] transition rounded-lg px-4 py-3 border border-tome-line flex items-center justify-between ${cnt === 0 ? 'opacity-50' : ''}">
+                        <span class="font-jp font-medium text-sm text-tome-ink">${c.label}</span>
                         
                     </button>`;
                 }).join('')}</div>
@@ -1176,7 +1202,7 @@ body{background:var(--brown)}
                 ${bookKeys.map(bookKey => {
                     const book = state.booksLibrary[bookKey];
                     const chapterKeys = Object.keys(book.chapters || {});
-                    const isOpen = state.openBooks[bookKey] ?? true;
+                    const isOpen = state.openBooks[bookKey] ?? false;
                     const safeBookKey = bookKey.replace(/'/g, "\\'");
                     return `
                     <div class="bg-tome-vellum rounded-xl border border-tome-line shadow-xs overflow-hidden">
@@ -1215,7 +1241,7 @@ body{background:var(--brown)}
                 md: { en: 'text-[17px] leading-[1.8]', ja: 'text-[13px] leading-[1.8]' },
                 lg: { en: 'text-[19px] leading-[1.85]', ja: 'text-[15px] leading-[1.85]' }
             };
-            const fontClasses = fontClassMap[state.readerFontSize] || fontClassMap.md;
+            const fontClasses = fontClassMap.md;
 
             const formatParagraph = (enText) => {
                 const escaped = enText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1228,9 +1254,7 @@ body{background:var(--brown)}
                     <div class="px-3.5 py-2 flex items-center justify-between gap-2">
                         <div class="min-w-0"><span class="font-display italic text-sm text-tome-sepia truncate block">${chapter.enTitle || activeChKey}</span>${chapter.jaTitle ? `<span class="font-jp text-[11px] text-tome-faded truncate block">${chapter.jaTitle}</span>` : ''}</div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <div class="inline-flex items-center rounded border border-tome-line overflow-hidden bg-tome-paper">
-                                ${[{ key: 'sm', label: '小' }, { key: 'md', label: '中' }, { key: 'lg', label: '大' }].map(opt => `<button onclick="setReaderFontSize('${opt.key}')" class="px-2 py-1 font-jp text-[11px] transition ${state.readerFontSize === opt.key ? 'bg-tome-leather text-tome-paper font-semibold' : 'text-tome-sepia hover:text-tome-ink'}">${opt.label}</button>`).join('')}
-                            </div>
+                            
                             <button onclick="toggleParagraphTranslation()" class="px-2.5 py-1 rounded border font-jp text-[11px] transition shrink-0 ${state.showParagraphTranslation ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}">和訳: ${state.showParagraphTranslation ? '表示' : '非表示'}</button>
                         </div>
                     </div>
