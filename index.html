@@ -2,78 +2,21 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Baker Street">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#2b1d16">
+    <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Baker Street"><link rel="apple-touch-icon" href="data:image/png;base64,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"><title>Baker Street English</title>
     <meta name="theme-color" content="#2C1E16">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    
+    <meta name="apple-mobile-web-app-title" content="Baker St.">
     <meta name="description" content="シャーロック・ホームズの世界観で学ぶ英語学習アプリ">
-    <link rel="apple-touch-icon" href="data:image/png;base64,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">
-    <title>Baker Street English</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232C1E16'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='26' fill='%239A7432'%3E221B%3C/text%3E%3C/svg%3E">
-    <script src="https://cdn.tailwindcss.com"></script>
+        
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        tome: {
-                            paper: '#F4EFE6',
-                            vellum: '#FAF7F2',
-                            parchment: '#EAE2D3',
-                            line: '#D6CBB8',
-                            ink: '#1E1A16',
-                            sepia: '#5C5144',
-                            faded: '#8A7D6B',
-                            leather: '#2C1E16',
-                            mahogany: '#5A2A22',
-                            brass: '#9A7432',
-                            verdigris: '#2E5A4E'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    
     <style>
-        *, *::before, *::after {
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif !important;
-            font-style: normal !important;
-            -webkit-tap-highlight-color: transparent;
-        }
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            overscroll-behavior: none;
-            -webkit-text-size-adjust: 100%;
-        }
-        #app-container {
-            width: 100%;
-            height: 100dvh;
-            height: -webkit-fill-available;
-            padding-top: env(safe-area-inset-top, 0px);
-            background-color: #2C1E16;
-        }
-        @media (min-width: 640px) {
-            #app-container {
-                height: 844px;
-                padding-top: 0;
-            }
-        }
-        #app-nav {
-            padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
-        }
-        #main-content {
-            -webkit-overflow-scrolling: touch;
-            overscroll-behavior-y: contain;
-            background-color: #F4EFE6;
-        }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -130,38 +73,49 @@
             -webkit-mask-image: radial-gradient(ellipse 68% 66% at 52% 52%, #000 60%, transparent 98%);
             mask-image: radial-gradient(ellipse 68% 66% at 52% 52%, #000 60%, transparent 98%);
         }
-        .tts-btn {
-            touch-action: manipulation;
-            cursor: pointer;
-        }
     </style>
-</head>
-<body class="bg-[#14110E] flex items-center justify-center p-0 sm:p-4 text-tome-ink antialiased selection:bg-tome-brass/25 selection:text-tome-ink">
+<style>*{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif!important;font-style:normal!important}</style><style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.invisible{visibility:hidden}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.bottom-2{bottom:.5rem}.bottom-20{bottom:5rem}.bottom-24{bottom:6rem}.left-1\/2{left:50%}.right-3{right:.75rem}.right-5{right:1.25rem}.top-0{top:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.my-1{margin-top:.25rem;margin-bottom:.25rem}.-ml-2{margin-left:-.5rem}.mb-2\.5{margin-bottom:.625rem}.mt-0\.5{margin-top:.125rem}.mt-1\.5{margin-top:.375rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-0{height:0}.h-1{height:.25rem}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[100dvh\]{height:100dvh}.h-\[23px\]{height:23px}.h-\[2px\]{height:2px}.h-auto{height:auto}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-20{width:5rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-44{width:11rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-\[21px\]{width:21px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[420px\]{max-width:420px}.max-w-full{max-width:100%}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.rotate-180{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-180{--tw-rotate:180deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-\[3px\]{gap:3px}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-tome-line>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(214 203 184/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dotted{border-style:dotted}.border-tome-brass{--tw-border-opacity:1;border-color:rgb(154 116 50/var(--tw-border-opacity,1))}.border-tome-brass\/40{border-color:rgba(154,116,50,.4)}.border-tome-brass\/45{border-color:rgba(154,116,50,.45)}.border-tome-brass\/50{border-color:rgba(154,116,50,.5)}.border-tome-brass\/60{border-color:rgba(154,116,50,.6)}.border-tome-leather{--tw-border-opacity:1;border-color:rgb(44 30 22/var(--tw-border-opacity,1))}.border-tome-line{--tw-border-opacity:1;border-color:rgb(214 203 184/var(--tw-border-opacity,1))}.border-tome-line\/70{border-color:hsla(38,27%,78%,.7)}.border-tome-line\/80{border-color:hsla(38,27%,78%,.8)}.border-tome-mahogany{--tw-border-opacity:1;border-color:rgb(90 42 34/var(--tw-border-opacity,1))}.border-tome-mahogany\/30{border-color:rgba(90,42,34,.3)}.border-tome-mahogany\/40{border-color:rgba(90,42,34,.4)}.border-tome-verdigris\/30{border-color:rgba(46,90,78,.3)}.border-tome-verdigris\/40{border-color:rgba(46,90,78,.4)}.bg-\[\#14110E\]{--tw-bg-opacity:1;background-color:rgb(20 17 14/var(--tw-bg-opacity,1))}.bg-tome-brass{--tw-bg-opacity:1;background-color:rgb(154 116 50/var(--tw-bg-opacity,1))}.bg-tome-brass\/15{background-color:rgba(154,116,50,.15)}.bg-tome-brass\/20{background-color:rgba(154,116,50,.2)}.bg-tome-leather{--tw-bg-opacity:1;background-color:rgb(44 30 22/var(--tw-bg-opacity,1))}.bg-tome-line{--tw-bg-opacity:1;background-color:rgb(214 203 184/var(--tw-bg-opacity,1))}.bg-tome-line\/60{background-color:hsla(38,27%,78%,.6)}.bg-tome-mahogany{--tw-bg-opacity:1;background-color:rgb(90 42 34/var(--tw-bg-opacity,1))}.bg-tome-mahogany\/10{background-color:rgba(90,42,34,.1)}.bg-tome-mahogany\/15{background-color:rgba(90,42,34,.15)}.bg-tome-paper{--tw-bg-opacity:1;background-color:rgb(244 239 230/var(--tw-bg-opacity,1))}.bg-tome-paper\/80{background-color:hsla(39,39%,93%,.8)}.bg-tome-parchment{--tw-bg-opacity:1;background-color:rgb(234 226 211/var(--tw-bg-opacity,1))}.bg-tome-parchment\/45{background-color:hsla(39,35%,87%,.45)}.bg-tome-parchment\/60{background-color:hsla(39,35%,87%,.6)}.bg-tome-vellum{--tw-bg-opacity:1;background-color:rgb(250 247 242/var(--tw-bg-opacity,1))}.bg-tome-vellum\/95{background-color:hsla(38,44%,96%,.95)}.bg-tome-verdigris\/15{background-color:rgba(46,90,78,.15)}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.fill-current{fill:currentColor}.p-0{padding:0}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-20{padding-bottom:5rem}.pb-24{padding-bottom:6rem}.pb-3{padding-bottom:.75rem}.pb-32{padding-bottom:8rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pr-2{padding-right:.5rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:Cinzel Decorative,Playfair Display,Shippori Mincho,Georgia,serif}.font-jp{font-family:Shippori Mincho,IM Fell English,serif}.font-serif{font-family:IM Fell English,Playfair Display,Shippori Mincho,Georgia,serif}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[19px\]{font-size:19px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.italic{font-style:italic}.leading-\[1\.75\]{line-height:1.75}.leading-\[1\.85\]{line-height:1.85}.leading-\[1\.8\]{line-height:1.8}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-tome-brass{--tw-text-opacity:1;color:rgb(154 116 50/var(--tw-text-opacity,1))}.text-tome-faded{--tw-text-opacity:1;color:rgb(138 125 107/var(--tw-text-opacity,1))}.text-tome-ink{--tw-text-opacity:1;color:rgb(30 26 22/var(--tw-text-opacity,1))}.text-tome-leather{--tw-text-opacity:1;color:rgb(44 30 22/var(--tw-text-opacity,1))}.text-tome-mahogany{--tw-text-opacity:1;color:rgb(90 42 34/var(--tw-text-opacity,1))}.text-tome-paper{--tw-text-opacity:1;color:rgb(244 239 230/var(--tw-text-opacity,1))}.text-tome-paper\/70{color:hsla(39,39%,93%,.7)}.text-tome-paper\/75{color:hsla(39,39%,93%,.75)}.text-tome-paper\/85{color:hsla(39,39%,93%,.85)}.text-tome-paper\/90{color:hsla(39,39%,93%,.9)}.text-tome-sepia{--tw-text-opacity:1;color:rgb(92 81 68/var(--tw-text-opacity,1))}.text-tome-verdigris{--tw-text-opacity:1;color:rgb(46 90 78/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-60{opacity:.6}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.sepia{--tw-sepia:sepia(100%)}.filter,.sepia{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-150,.transition-transform{transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.selection\:bg-tome-brass\/25 ::-moz-selection{background-color:rgba(154,116,50,.25)}.selection\:bg-tome-brass\/25 ::selection{background-color:rgba(154,116,50,.25)}.selection\:text-tome-ink ::-moz-selection{--tw-text-opacity:1;color:rgb(30 26 22/var(--tw-text-opacity,1))}.selection\:text-tome-ink ::selection{--tw-text-opacity:1;color:rgb(30 26 22/var(--tw-text-opacity,1))}.selection\:bg-tome-brass\/25::-moz-selection{background-color:rgba(154,116,50,.25)}.selection\:bg-tome-brass\/25::selection{background-color:rgba(154,116,50,.25)}.selection\:text-tome-ink::-moz-selection{--tw-text-opacity:1;color:rgb(30 26 22/var(--tw-text-opacity,1))}.selection\:text-tome-ink::selection{--tw-text-opacity:1;color:rgb(30 26 22/var(--tw-text-opacity,1))}.hover\:bg-tome-line\/70:hover{background-color:hsla(38,27%,78%,.7)}.hover\:bg-tome-mahogany\/10:hover{background-color:rgba(90,42,34,.1)}.hover\:bg-tome-mahogany\/15:hover{background-color:rgba(90,42,34,.15)}.hover\:bg-tome-mahogany\/20:hover{background-color:rgba(90,42,34,.2)}.hover\:bg-tome-parchment\/40:hover{background-color:hsla(39,35%,87%,.4)}.hover\:bg-tome-parchment\/60:hover{background-color:hsla(39,35%,87%,.6)}.hover\:bg-tome-parchment\/70:hover{background-color:hsla(39,35%,87%,.7)}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:text-tome-ink:hover{--tw-text-opacity:1;color:rgb(30 26 22/var(--tw-text-opacity,1))}.hover\:text-tome-paper:hover{--tw-text-opacity:1;color:rgb(244 239 230/var(--tw-text-opacity,1))}.hover\:opacity-95:hover{opacity:.95}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.98\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-tome-mahogany{--tw-text-opacity:1;color:rgb(90 42 34/var(--tw-text-opacity,1))}.group:hover .group-hover\:underline{text-decoration-line:underline}@media (min-width:640px){.sm\:right-\[calc\(50\%-190px\)\]{right:calc(50% - 190px)}.sm\:flex{display:flex}.sm\:h-\[844px\]{height:844px}.sm\:w-48{width:12rem}.sm\:rounded-\[38px\]{border-radius:38px}.sm\:border-\[10px\]{border-width:10px}.sm\:border-\[\#241E18\]{--tw-border-opacity:1;border-color:rgb(36 30 24/var(--tw-border-opacity,1))}.sm\:p-4{padding:1rem}}
+html,body{height:100%;margin:0;overflow:hidden}body{background:#2b1d16}
+#app-header{height:auto;min-height:56px;padding-top:env(safe-area-inset-top)}nav{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+#main-content{padding:20px 22px 96px}
+#main-content .exs{display:flex;justify-content:center;gap:12px;margin:10px 0}#main-content .exs button{flex:0 0 auto;min-width:76px;padding:9px 12px;border-radius:999px}
+#main-content .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+#main-content .opts button{margin:0;min-height:76px;padding:12px;text-align:center;justify-content:center;border:1px solid #cbbfa6;border-radius:16px;background:#fffdf8;overflow-wrap:anywhere}
+#main-content .opts .ok{border:2px solid #2f6b4f;background:#e3f1e8}#main-content .opts .ng{border:2px solid #8a2f25;background:#f7e2df}
+#main-content button[onclick^="handleDontKnow"],#main-content button[onclick^="nextQuestion"],#main-content button[onclick^="revealNo"]{display:block;width:auto;min-width:200px;margin:16px auto;padding:12px 28px;border-radius:999px}
+#main-content h2+.tts-btn{margin:4px auto!important;padding:8px!important}
+.exbox{padding:14px 16px;margin-top:10px;background:#f3ecdc;border-radius:12px;text-align:left}.exbox .ja{margin-top:6px;font-size:14px;color:#66594a}
+.syn{padding:14px 16px;background:#f3ecdc;border-radius:12px}.syn div{display:flex;gap:12px;margin-top:6px}
+.part{border:1px solid #b9a98a;border-radius:14px;padding:10px;margin:8px 0}.part>button{margin-top:6px}.part-t{font-weight:700;padding:2px 6px}
+#side-bar{display:none;position:absolute;right:5px;top:calc(env(safe-area-inset-top) + 80px);bottom:110px;width:4px;background:#d8ccb4;border-radius:2px;z-index:25;pointer-events:none}
+#side-bar span{position:absolute;right:0;transform:translateY(-50%);font-size:10px;padding:3px 5px;border-radius:8px;background:#4A1F19;color:#fff}
+</style></head>
+<body class="bg-[#14110E] min-h-screen flex items-center justify-center p-0 sm:p-4 font-serif text-tome-ink antialiased selection:bg-tome-brass/25 selection:text-tome-ink">
 
     <!-- 端末フレーム -->
-    <div id="app-container" class="w-full max-w-[420px] sm:rounded-[38px] sm:border-[10px] sm:border-[#241E18] shadow-2xl overflow-hidden flex flex-col relative border-tome-line">
+    <div class="w-full max-w-[420px] h-[100dvh] sm:h-[844px] sm:rounded-[38px] sm:border-[10px] sm:border-[#241E18] shadow-2xl overflow-hidden flex flex-col relative bg-tome-paper border-tome-line">
 
         <!-- ステータスバー（デスクトップ表示用） -->
-        <div class="hidden sm:flex justify-between items-center px-7 pt-3 pb-1.5 bg-tome-leather text-tome-paper/85 text-[12px] tracking-widest select-none">
+        <div class="hidden sm:flex justify-between items-center px-7 pt-3 pb-1.5 bg-tome-leather text-tome-paper/85 text-[12px] font-display tracking-widest select-none">
             <span>221B · 09:41</span>
             <div class="w-20 h-4 bg-[#14110E] rounded-full border border-tome-brass/40"></div>
-            <span class="text-[11px] text-tome-brass">FOLIO</span>
+            <span class="font-serif text-[11px] text-tome-brass">FOLIO</span>
         </div>
 
         <!-- ヘッダー -->
         <header id="app-header" class="bg-tome-leather text-tome-paper px-4 h-14 flex items-center justify-between border-b border-tome-brass/45 shrink-0 z-20">
             <div class="flex items-center gap-1.5 min-w-0">
-                <button id="back-btn" onclick="goBack()" class="hidden items-center gap-1 px-2.5 py-1.5 -ml-2 rounded-lg hover:bg-white/10 active:scale-95 transition text-tome-paper text-sm shrink-0" aria-label="戻る">
+                <button id="back-btn" onclick="goBack()" class="hidden items-center gap-1 px-2.5 py-1.5 -ml-2 rounded-lg hover:bg-white/10 active:scale-95 transition text-tome-paper text-sm font-jp shrink-0" aria-label="戻る">
                     <i data-lucide="arrow-left" class="w-4 h-4 text-tome-brass"></i>
                     <span>戻る</span>
                 </button>
-                <h1 id="header-title" class="text-[17px] font-semibold tracking-wide truncate text-tome-paper">
+                <h1 id="header-title" class="font-display text-[17px] font-semibold tracking-wide truncate text-tome-paper">
                     Baker Street English
                 </h1>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
-                <span id="mode-badge" class="hidden text-[11px] px-2.5 py-0.5 rounded border border-tome-brass/50 bg-white/5 text-tome-paper/90">
+                <span id="mode-badge" class="hidden font-jp text-[11px] px-2.5 py-0.5 rounded border border-tome-brass/50 bg-white/5 text-tome-paper/90">
                     単語
                 </span>
                 <button id="settings-btn" onclick="navigate('settings')" class="p-2 rounded-lg hover:bg-white/10 active:scale-95 transition text-tome-paper/85 hover:text-tome-paper" aria-label="設定">
@@ -171,39 +125,40 @@
         </header>
 
         <!-- メインコンテンツ -->
-        <main id="main-content" class="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-4 pb-24">
+        <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-24">
             <!-- JavaScriptで描画 -->
         </main>
 
         <!-- 読書画面：単語参照シート -->
-        <div id="word-sheet" class="hidden absolute inset-x-0 bottom-0 z-40 p-4 pb-24 pointer-events-none">
+        <div id="word-sheet" class="hidden absolute inset-x-0 bottom-0 z-40 p-4 pb-20 pointer-events-none">
             <div id="word-sheet-card" class="pointer-events-auto bg-tome-vellum rounded-xl p-4 shadow-xl border border-tome-brass/60">
                 <!-- JavaScriptで描画 -->
             </div>
         </div>
 
+        <div id="side-bar"><span></span></div>
         <!-- トースト通知 -->
-        <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-tome-leather text-tome-paper border border-tome-brass/50 text-xs px-4 py-2 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap">
+        <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-tome-leather text-tome-paper border border-tome-brass/50 font-jp text-xs px-4 py-2 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap">
             通知
         </div>
 
         <!-- ボトムナビゲーション -->
-        <nav id="app-nav" class="bg-tome-vellum border-t border-tome-line px-2 pt-1.5 flex justify-around items-center shrink-0 z-30">
+        <nav class="bg-tome-vellum border-t border-tome-line px-2 py-1.5 flex justify-around items-center shrink-0 z-30">
             <button onclick="navigate('home')" data-nav="home" class="nav-item flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-lg transition text-tome-mahogany">
                 <i data-lucide="home" class="w-4 h-4"></i>
-                <span class="text-[11px] font-medium">ホーム</span>
+                <span class="font-jp text-[11px] font-medium">ホーム</span>
             </button>
             <button onclick="navigate('category', { mode: 'vocab' })" data-nav="vocab" class="nav-item flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-lg transition text-tome-faded hover:text-tome-ink">
                 <i data-lucide="book-marked" class="w-4 h-4"></i>
-                <span class="text-[11px] font-medium">単語</span>
+                <span class="font-jp text-[11px] font-medium">単語</span>
             </button>
             <button onclick="navigate('category', { mode: 'grammar' })" data-nav="grammar" class="nav-item flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-lg transition text-tome-faded hover:text-tome-ink">
                 <i data-lucide="feather" class="w-4 h-4"></i>
-                <span class="text-[11px] font-medium">文法</span>
+                <span class="font-jp text-[11px] font-medium">文法</span>
             </button>
             <button onclick="navigate('books')" data-nav="books" class="nav-item flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-lg transition text-tome-faded hover:text-tome-ink">
                 <i data-lucide="book-open" class="w-4 h-4"></i>
-                <span class="text-[11px] font-medium">本を読む</span>
+                <span class="font-jp text-[11px] font-medium">本を読む</span>
             </button>
         </nav>
 
@@ -227,7 +182,6 @@
 
         const state = {
             history: [],
-            forwardHistory: [],
             currentScreen: 'home',
             params: {},
             openAccordions: { '500': true, '600': false, '700': false, '900': false },
@@ -310,7 +264,7 @@
                 readerSource = vocabItems;
                 readerTerms = new Set(vocabItems.filter(v => v.score === '700' || v.score === '900').map(v => v.term.toLowerCase()));
             }
-            return text.replace(/(?<![{&])[A-Za-z]{3,}(?!\})/g, word => {
+            return text.replace(/(?<![{&])\b[A-Za-z]{3,}\b(?!\})/g, word => {
                 const w = word.toLowerCase();
                 const base = [w, w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ies$/, 'y'), w.replace(/ed$/, ''), w.replace(/d$/, ''), w.replace(/ied$/, 'y'), w.replace(/ing$/, ''), w.replace(/ing$/, 'e')].find(x => readerTerms.has(x));
                 return base ? `<button onclick="openWordSheet('${base}')" class="border-b border-dotted border-tome-mahogany">${word}</button>` : word;
@@ -359,6 +313,7 @@
                     if (typeof parsed.count === 'number') state.streak = parsed;
                 }
                 updateDailyStreak();
+                if (!localStorage.getItem('bse_check_merged')) { ['vocab', 'grammar'].forEach(k => state.checked[k] = [...new Set([...(state.checked[k] || []), ...(state.mistakes[k] || [])])]); saveProgress(); localStorage.setItem('bse_check_merged', '1'); }
             } catch (e) {}
         }
 
@@ -430,6 +385,18 @@
             });
         }
 
+        function pickTsvCol(row, candidates, fallbackIdx = -1) {
+            for (const key of candidates) {
+                for (const actualKey of Object.keys(row)) {
+                    if (actualKey.toLowerCase() === key.toLowerCase() && row[actualKey]) {
+                        return row[actualKey];
+                    }
+                }
+            }
+            if (fallbackIdx >= 0 && row._cols[fallbackIdx]) return row._cols[fallbackIdx];
+            return '';
+        }
+
         function shuffle(a) { return a.sort(() => Math.random() - 0.5); }
 
         function convertVocabRows(rows) {
@@ -442,7 +409,7 @@
                     if (x !== r.JP && !wrong.includes(x)) wrong.push(x);
                 }
                 const options = shuffle([r.JP, ...wrong]);
-                return { id: `v_${r.Code}`, score: r.Score, no: parseInt(r.No, 10), term: r.EN, pos: r.parts || '語彙', meaning: r.JP, examples, options, answerIdx: options.indexOf(r.JP) };
+                return { id: `v_${r.Code}`, score: r.Score, no: parseInt(r.No, 10), term: r.EN, synonyms: r.synonym || '', pos: r.parts || '語彙', meaning: r.JP, examples, options, answerIdx: options.indexOf(r.JP) };
             });
         }
 
@@ -451,11 +418,12 @@
                 const options = [r.choiceA, r.choiceB, r.choiceC, r.choiceD];
                 const answerIdx = Math.max(0, 'ABCD'.indexOf(r.answer));
                 const ans = options[answerIdx];
+                const q = r.question.replace(/^\s*[“"]+|[”"]+\s*$/g, '');
                 return {
                     id: `g_${r.QuestionID}`, score: '500', no: i + 1, term: r.lesson, pos: r.theme,
-                    questionSentence: r.question, options, answerIdx,
-                    meaning: `${ans}（${r.translation}）`, explanation: r.explanation,
-                    examples: [{ en: r.question.replace('()', ans), ja: r.translation }]
+                    questionSentence: q, options, answerIdx,
+                    meaning: ans, explanation: r.explanation,
+                    examples: [{ en: q.replace('()', ans), ja: r.translation }]
                 };
             });
         }
@@ -596,7 +564,6 @@
         function navigate(screen, params = {}) {
             closeWordSheet();
             state.history.push({ screen: state.currentScreen, params: { ...state.params } });
-            state.forwardHistory = [];
             state.currentScreen = screen;
             state.params = params;
             render();
@@ -622,33 +589,16 @@
         function goBack() {
             closeWordSheet();
             if (state.history.length > 0) {
-                state.forwardHistory.push({ screen: state.currentScreen, params: { ...state.params } });
                 const prev = state.history.pop();
                 state.currentScreen = prev.screen;
                 state.params = prev.params;
-            } else if (state.currentScreen !== 'home') {
-                state.forwardHistory.push({ screen: state.currentScreen, params: { ...state.params } });
+            } else {
                 state.currentScreen = 'home';
                 state.params = {};
-            } else {
-                return;
             }
             render();
             const main = document.getElementById('main-content');
             if (main) main.scrollTop = 0;
-        }
-
-        function goForward() {
-            closeWordSheet();
-            if (state.forwardHistory.length > 0) {
-                state.history.push({ screen: state.currentScreen, params: { ...state.params } });
-                const next = state.forwardHistory.pop();
-                state.currentScreen = next.screen;
-                state.params = next.params;
-                render();
-                const main = document.getElementById('main-content');
-                if (main) main.scrollTop = 0;
-            }
         }
 
         function toggleScoreAccordion(level) { state.openAccordions[level] = !state.openAccordions[level]; render(); }
@@ -688,6 +638,7 @@
                 answered: false, revealedNoChoice: false, isCorrect: false, results: []
             };
             navigate('study', { mode, title });
+            sayQuestion();
         }
 
         function toggleExample(idx) {
@@ -702,17 +653,22 @@
             const item = session.items[session.currentIndex];
             session.answered = true;
             session.isCorrect = isCorrect;
-            if (!isCorrect && !state.mistakes[session.mode].includes(item.id)) {
-                state.mistakes[session.mode].push(item.id);
-                saveProgress();
-            }
+            applyResult(session, item, isCorrect);
             session.results.push({ item, isCorrect });
             render();
+        }
+
+        function applyResult(session, item, ok) {
+            const m = state.mistakes[session.mode], c = state.checked[session.mode];
+            if (!ok) { if (!m.includes(item.id)) m.push(item.id); if (!c.includes(item.id)) c.push(item.id); }
+            else if (session.filterType === 'mistakes' || session.filterType === 'checked') state.mistakes[session.mode] = m.filter(x => x !== item.id);
+            saveProgress();
         }
 
         function handleOptionSelect(optIdx) {
             const session = state.studySession;
             if (!session || session.answered) return;
+            session.chosen = optIdx;
             recordAnswerResult(optIdx === session.items[session.currentIndex].answerIdx);
         }
 
@@ -732,10 +688,7 @@
             const session = state.studySession;
             if (!session || session.answered) return;
             const item = session.items[session.currentIndex];
-            if (!knewIt && !state.mistakes[session.mode].includes(item.id)) {
-                state.mistakes[session.mode].push(item.id);
-                saveProgress();
-            }
+            applyResult(session, item, knewIt);
             session.results.push({ item, isCorrect: knewIt });
             nextQuestion();
         }
@@ -749,7 +702,9 @@
                 session.answered = false;
                 session.revealedNoChoice = false;
                 session.isCorrect = false;
+                session.chosen = null;
                 render();
+                sayQuestion();
                 const main = document.getElementById('main-content');
                 if (main) main.scrollTop = 0;
             } else {
@@ -800,6 +755,13 @@
             if (!main) return;
             const scrollable = main.scrollHeight - main.clientHeight;
             const pct = scrollable > 0 ? Math.min(100, Math.max(0, (main.scrollTop / scrollable) * 100)) : 0;
+            const side = document.getElementById('side-bar'), book = state.booksLibrary[state.params.bookKey] || Object.values(state.booksLibrary)[0];
+            if (side && book) {
+                const keys = Object.keys(book.chapters), len = k => book.chapters[k].paragraphs.reduce((a, p) => a + (p.en || '').length, 0);
+                const cur = Math.max(0, keys.indexOf(state.params.chapterTitle)), total = keys.reduce((a, k) => a + len(k), 0);
+                const all = total ? (keys.slice(0, cur).reduce((a, k) => a + len(k), 0) + len(keys[cur]) * pct / 100) / total * 100 : 0;
+                side.firstElementChild.style.top = all + '%'; side.firstElementChild.textContent = Math.round(all) + '%';
+            }
             if (bar) bar.style.width = `${pct.toFixed(1)}%`;
             if (topBtn) {
                 if (main.scrollTop > 320) { topBtn.classList.remove('opacity-0', 'pointer-events-none'); topBtn.classList.add('opacity-100'); }
@@ -816,10 +778,10 @@
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="font-semibold text-xl text-tome-ink">${entry.term}</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-tome-parchment text-tome-sepia border border-tome-line">${entry.pos}</span>
+                            <span class="font-display font-semibold text-xl text-tome-ink">${entry.term}</span>
+                            <span class="font-jp text-[11px] px-2 py-0.5 rounded bg-tome-parchment text-tome-sepia border border-tome-line">${entry.pos}</span>
                         </div>
-                        <p class="text-sm text-tome-ink mt-1.5">${entry.meaning}</p>
+                        <p class="font-jp text-sm text-tome-ink mt-1.5">${entry.meaning}</p>
                     </div>
                     <button onclick="closeWordSheet()" class="p-1.5 rounded-lg text-tome-faded hover:text-tome-ink hover:bg-tome-parchment/60 transition" aria-label="閉じる">
                         <i data-lucide="x" class="w-4 h-4"></i>
@@ -877,6 +839,8 @@
             const main = document.getElementById('main-content');
             if (!main) return;
             updateChrome();
+            const side = document.getElementById('side-bar');
+            if (side) { side.style.display = state.currentScreen === 'reader' ? 'block' : 'none'; setTimeout(updateReaderScrollUI, 50); }
             const screen = state.currentScreen;
             const p = state.params;
 
@@ -900,18 +864,18 @@
             <div class="space-y-4 page-enter relative pb-6">
                 <div class="bg-tome-vellum rounded-xl p-4 border border-tome-line shadow-xs">
                     <div class="flex items-baseline justify-between">
-                        <span class="text-xs tracking-widest text-tome-sepia">221B Baker Street</span>
+                        
                         <div class="flex items-baseline gap-1.5">
-                            <span class="text-xs text-tome-sepia">連続学習</span>
-                            <span class="text-3xl font-semibold text-tome-ink leading-none">${state.streak.count}</span>
-                            <span class="text-xs text-tome-sepia">日</span>
+                            <span class="font-jp text-xs text-tome-sepia">連続学習</span>
+                            <span class="font-display text-3xl font-semibold text-tome-ink leading-none">${state.streak.count}</span>
+                            <span class="font-jp text-xs text-tome-sepia">日</span>
                         </div>
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-tome-line flex justify-between items-center">
                         ${days.map((day, idx) => `
                             <div class="flex flex-col items-center gap-1">
-                                <span class="text-[10px] text-tome-faded">${day}</span>
-                                <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs ${completed[idx] ? 'bg-tome-leather text-tome-brass font-bold' : 'bg-tome-paper text-tome-faded border border-tome-line'}">${completed[idx] ? '✓' : '·'}</span>
+                                <span class="font-jp text-[10px] text-tome-faded">${day}</span>
+                                <span class="w-6 h-6 rounded-full flex items-center justify-center font-display text-xs ${completed[idx] ? 'bg-tome-leather text-tome-brass font-bold' : 'bg-tome-paper text-tome-faded border border-tome-line'}">${completed[idx] ? '✓' : '·'}</span>
                             </div>
                         `).join('')}
                     </div>
@@ -920,15 +884,15 @@
                     <div class="relative z-10">
                         <button onclick="navigate('category', { mode: 'vocab' })" class="ink-cipher-row group w-full text-left focus:outline-none block">
                             <div class="ruled-line-row"><div class="inline-flex flex-col items-end max-w-full"><div class="overflow-x-auto no-scrollbar max-w-full">${renderDancingMenWord('Vocabulary', '#1E1914')}</div></div></div>
-                            <div class="ruled-line-caption"><div class="inline-flex flex-col items-end"><span class="text-xs tracking-wider text-tome-sepia group-hover:text-tome-mahogany transition-colors leading-none">Vocabulary</span></div></div>
+                            <div class="ruled-line-caption"><div class="inline-flex flex-col items-end"><div class="h-0 overflow-hidden invisible pointer-events-none" aria-hidden="true">${renderDancingMenWord('Vocabulary', '#1E1914')}</div><span class="font-display italic text-xs tracking-wider text-tome-sepia group-hover:text-tome-mahogany transition-colors leading-none">Vocabulary</span></div></div>
                         </button>
                         <button onclick="navigate('category', { mode: 'grammar' })" class="ink-cipher-row group w-full text-left focus:outline-none block">
                             <div class="ruled-line-row"><div class="inline-flex flex-col items-end max-w-full"><div class="overflow-x-auto no-scrollbar max-w-full">${renderDancingMenWord('Grammar', '#1E1914')}</div></div></div>
-                            <div class="ruled-line-caption"><div class="inline-flex flex-col items-end"><span class="text-xs tracking-wider text-tome-sepia group-hover:text-tome-mahogany transition-colors leading-none">Grammar</span></div></div>
+                            <div class="ruled-line-caption"><div class="inline-flex flex-col items-end"><div class="h-0 overflow-hidden invisible pointer-events-none" aria-hidden="true">${renderDancingMenWord('Grammar', '#1E1914')}</div><span class="font-display italic text-xs tracking-wider text-tome-sepia group-hover:text-tome-mahogany transition-colors leading-none">Grammar</span></div></div>
                         </button>
                         <button onclick="navigate('books')" class="ink-cipher-row group w-full text-left focus:outline-none block">
                             <div class="ruled-line-row"><div class="inline-flex flex-col items-end max-w-full"><div class="overflow-x-auto no-scrollbar max-w-full">${renderDancingMenWord('Reading', '#4A1F19')}</div></div></div>
-                            <div class="ruled-line-caption"><div class="inline-flex flex-col items-end"><span class="text-xs tracking-wider text-tome-mahogany group-hover:underline leading-none">Reading</span></div></div>
+                            <div class="ruled-line-caption"><div class="inline-flex flex-col items-end"><div class="h-0 overflow-hidden invisible pointer-events-none" aria-hidden="true">${renderDancingMenWord('Reading', '#4A1F19')}</div><span class="font-display italic text-xs tracking-wider text-tome-mahogany group-hover:underline leading-none">Reading</span></div></div>
                         </button>
                         <div class="ruled-line-empty"></div>
                     </div>
@@ -943,17 +907,17 @@
             return `
             <div class="space-y-3 page-enter">
                 <div class="bg-tome-vellum rounded-xl p-4 border border-tome-line shadow-xs space-y-3">
-                    <span class="font-semibold text-sm text-tome-ink block">回答選択肢の表示</span>
+                    <span class="font-jp font-semibold text-sm text-tome-ink block">回答選択肢の表示</span>
                     <div class="grid grid-cols-2 gap-2">
-                        <button onclick="toggleShowChoices(true)" class="py-2.5 px-3 rounded-lg text-xs font-semibold border transition ${state.showChoices ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}">あり（四択）</button>
-                        <button onclick="toggleShowChoices(false)" class="py-2.5 px-3 rounded-lg text-xs font-semibold border transition ${!state.showChoices ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}">なし（自己採点）</button>
+                        <button onclick="toggleShowChoices(true)" class="py-2.5 px-3 rounded-lg font-jp text-xs font-semibold border transition ${state.showChoices ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}">あり（四択）</button>
+                        <button onclick="toggleShowChoices(false)" class="py-2.5 px-3 rounded-lg font-jp text-xs font-semibold border transition ${!state.showChoices ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}">なし（自己採点）</button>
                     </div>
                 </div>
                 <div class="bg-tome-vellum rounded-xl p-4 border border-tome-line shadow-xs space-y-3">
-                    <span class="font-semibold text-sm text-tome-ink block">出題順序</span>
+                    <span class="font-jp font-semibold text-sm text-tome-ink block">出題順序</span>
                     <div class="grid grid-cols-2 gap-2">
-                        <button onclick="setQuestionOrder('sequential')" class="py-2.5 px-3 rounded-lg text-xs font-semibold border transition ${state.questionOrder === 'sequential' ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}">順番通り</button>
-                        <button onclick="setQuestionOrder('random')" class="py-2.5 px-3 rounded-lg text-xs font-semibold border transition ${state.questionOrder === 'random' ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}">ランダム</button>
+                        <button onclick="setQuestionOrder('sequential')" class="py-2.5 px-3 rounded-lg font-jp text-xs font-semibold border transition ${state.questionOrder === 'sequential' ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}">順番通り</button>
+                        <button onclick="setQuestionOrder('random')" class="py-2.5 px-3 rounded-lg font-jp text-xs font-semibold border transition ${state.questionOrder === 'random' ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}">ランダム</button>
                     </div>
                 </div>
             </div>`;
@@ -968,8 +932,8 @@
                 return `<div class="bg-tome-vellum rounded-xl border border-tome-line shadow-xs overflow-hidden">
                     <button onclick="toggleScoreAccordion('${level}')" class="w-full p-4 flex items-center justify-between text-left hover:bg-tome-parchment/40 transition">
                         <div class="flex items-center gap-2.5">
-                            <span class="font-semibold text-lg tracking-wide text-tome-ink">Score ${level}</span>
-                            <span class="text-xs px-2 py-0.5 rounded bg-tome-parchment text-tome-sepia border border-tome-line">${scoreCount}</span>
+                            <span class="font-display font-semibold text-lg tracking-wide text-tome-ink">Score ${level}</span>
+                            
                         </div>
                         <i data-lucide="chevron-down" class="w-4 h-4 text-tome-sepia transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
                     </button>
@@ -978,9 +942,9 @@
                         const rangeCount = getFilteredStudyItems(mode, level, parseInt(sStr, 10), parseInt(eStr, 10)).length;
                         return `
                         <button onclick="navigate('subrange', { mode: '${mode}', score: '${level}', range: '${range}' })" class="w-full bg-tome-vellum hover:bg-tome-parchment/70 active:scale-[0.99] transition rounded-lg px-3.5 py-2.5 border border-tome-line flex items-center justify-between">
-                            <span class="font-medium text-base text-tome-ink">${range}</span>
+                            <span class="font-display font-medium text-base text-tome-ink">${range}</span>
                             <div class="flex items-center gap-2">
-                                <span class="text-xs text-tome-faded">${rangeCount}</span>
+                                
                                 <i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded"></i>
                             </div>
                         </button>`;
@@ -992,17 +956,17 @@
         function renderSubrangeScreen(mode, score, range) {
             const startNum = parseInt(range.split('〜')[0], 10) || 1;
             const chunks = Array.from({ length: 10 }, (_, i) => ({ label: `${startNum + i * 10}〜${startNum + i * 10 + 9}`, s: startNum + i * 10, e: startNum + i * 10 + 9 }));
-            const totalReviewCount = (state.mistakes[mode]?.length || 0) + (state.checked[mode]?.length || 0);
+            const totalReviewCount = new Set([...(state.mistakes[mode] || []), ...(state.checked[mode] || [])]).size;
             return `<div class="space-y-3.5 page-enter">
                 <button onclick="navigate('review', { mode: '${mode}', score: '${score}', range: '${range}' })" class="w-full bg-tome-leather hover:opacity-95 active:scale-[0.99] transition text-tome-paper rounded-xl p-4 border border-tome-brass/50 shadow-xs flex items-center justify-between">
-                    <div class="flex items-center gap-3"><i data-lucide="rotate-ccw" class="w-4 h-4 text-tome-brass"></i><span class="font-semibold text-base">復習</span></div>
-                    <div class="flex items-center gap-2"><span class="text-sm px-2 py-0.5 rounded bg-white/10 text-tome-paper">${totalReviewCount}</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-paper/70"></i></div>
+                    <div class="flex items-center gap-3"><i data-lucide="rotate-ccw" class="w-4 h-4 text-tome-brass"></i><span class="font-jp font-semibold text-base">復習</span></div>
+                    <div class="flex items-center gap-2"><span class="font-display text-sm px-2 py-0.5 rounded bg-white/10 text-tome-paper">${totalReviewCount}</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-paper/70"></i></div>
                 </button>
                 <div class="grid grid-cols-2 gap-2">${chunks.map(c => {
                     const cnt = getFilteredStudyItems(mode, score, c.s, c.e).length;
                     return `<button onclick="startStudySession('${mode}', 'Score ${score} · ${c.label}', 'range', '${score}', ${c.s}, ${c.e})" class="${cnt === 0 ? 'bg-tome-parchment/45 border-tome-line/70 opacity-60' : 'bg-tome-vellum hover:bg-tome-parchment/70 border-tome-line active:scale-[0.99]'} transition rounded-xl p-3.5 border shadow-xs flex items-center justify-between text-left">
-                        <span class="font-medium text-base text-tome-ink">${c.label}</span>
-                        <span class="text-xs text-tome-faded">${cnt}</span>
+                        <span class="font-display font-medium text-base text-tome-ink">${c.label}</span>
+                        
                     </button>`;
                 }).join('')}</div>
             </div>`;
@@ -1013,12 +977,12 @@
             const checkedCount = state.checked[mode]?.length || 0;
             return `<div class="space-y-2.5 page-enter">
                 <button onclick="startStudySession('${mode}', '間違えた問題', 'mistakes')" class="w-full bg-tome-vellum hover:bg-tome-parchment/60 active:scale-[0.99] transition rounded-xl p-4 border border-tome-line shadow-xs flex items-center justify-between text-left">
-                    <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-tome-mahogany/10 text-tome-mahogany flex items-center justify-center shrink-0"><i data-lucide="alert-circle" class="w-4 h-4"></i></span><span class="font-semibold text-sm text-tome-ink">間違えた問題を解く</span></div>
-                    <div class="flex items-center gap-2"><span class="text-sm px-2 py-0.5 rounded bg-tome-parchment text-tome-mahogany border border-tome-line">${mistakeCount}</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded"></i></div>
+                    <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-tome-mahogany/10 text-tome-mahogany flex items-center justify-center shrink-0"><i data-lucide="alert-circle" class="w-4 h-4"></i></span><span class="font-jp font-semibold text-sm text-tome-ink">間違えた問題を解く</span></div>
+                    <div class="flex items-center gap-2"><span class="font-display text-sm px-2 py-0.5 rounded bg-tome-parchment text-tome-mahogany border border-tome-line">${mistakeCount}</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded"></i></div>
                 </button>
                 <button onclick="startStudySession('${mode}', 'チェックした問題', 'checked')" class="w-full bg-tome-vellum hover:bg-tome-parchment/60 active:scale-[0.99] transition rounded-xl p-4 border border-tome-line shadow-xs flex items-center justify-between text-left">
-                    <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-tome-brass/15 text-tome-brass flex items-center justify-center shrink-0"><i data-lucide="bookmark" class="w-4 h-4"></i></span><span class="font-semibold text-sm text-tome-ink">チェックした問題を解く</span></div>
-                    <div class="flex items-center gap-2"><span class="text-sm px-2 py-0.5 rounded bg-tome-parchment text-tome-ink border border-tome-line">${checkedCount}</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded"></i></div>
+                    <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-tome-brass/15 text-tome-brass flex items-center justify-center shrink-0"><i data-lucide="bookmark" class="w-4 h-4"></i></span><span class="font-jp font-semibold text-sm text-tome-ink">チェックした問題を解く</span></div>
+                    <div class="flex items-center gap-2"><span class="font-display text-sm px-2 py-0.5 rounded bg-tome-parchment text-tome-ink border border-tome-line">${checkedCount}</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded"></i></div>
                 </button>
             </div>`;
         }
@@ -1033,6 +997,10 @@
             const examples = Array.isArray(item.examples) ? item.examples : [];
             const activeEx = session.activeExampleIdx !== null && examples[session.activeExampleIdx] ? examples[session.activeExampleIdx] : null;
             const fallbackEx = examples[0] || null;
+            const shown = session.answered || session.revealedNoChoice;
+            const exIdx = session.activeExampleIdx !== null ? session.activeExampleIdx : 0;
+            const synonyms = [...String(item.synonyms || '').matchAll(/\(([^,()]+),([^()]*(?:\([^()]*\))?[^()]*)\)/g)];
+            const synHtml = synonyms.length ? `<div class="syn"><b>類義語</b>${synonyms.map(m => `<div><span>${m[1]}</span><span>${m[2]}</span></div>`).join('')}</div>` : '';
             const progressPct = Math.round((currentNum / total) * 100);
             const isGrammar = session.mode === 'grammar';
             const showChoicesUI = isGrammar ? true : state.showChoices;
@@ -1041,60 +1009,61 @@
             <div class="space-y-4 page-enter">
                 <div class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2 flex-1">
-                        <span class="text-sm text-tome-sepia shrink-0">${currentNum} / ${total}</span>
+                        <span class="font-display text-sm text-tome-sepia shrink-0">${currentNum} / ${total}</span>
                         <div class="flex-1 h-1 bg-tome-line rounded-full overflow-hidden"><div class="h-full bg-tome-mahogany transition-all duration-300" style="width: ${progressPct}%"></div></div>
                     </div>
-                    ${!isGrammar ? `<button onclick="toggleShowChoices(${!state.showChoices})" class="px-2.5 py-1 rounded border text-[11px] transition shrink-0 ${state.showChoices ? 'bg-tome-vellum text-tome-ink border-tome-line' : 'bg-tome-leather text-tome-paper border-tome-leather'}">選択肢: ${state.showChoices ? 'あり' : 'なし'}</button>` : ''}
+                    ${!isGrammar ? `<button onclick="toggleShowChoices(${!state.showChoices})" class="px-2.5 py-1 rounded border font-jp text-[11px] transition shrink-0 ${state.showChoices ? 'bg-tome-vellum text-tome-ink border-tome-line' : 'bg-tome-leather text-tome-paper border-tome-leather'}">選択肢: ${state.showChoices ? 'あり' : 'なし'}</button>` : ''}
                 </div>
                 <div class="bg-tome-vellum rounded-xl p-5 border border-tome-line shadow-xs">
                     ${isGrammar ? `
                     <div class="space-y-2.5">
-                        <span class="inline-block text-xs px-2.5 py-0.5 rounded bg-tome-parchment text-tome-sepia border border-tome-line">${item.pos || '文法'}</span>
-                        <p class="en-speech-target text-[17px] leading-relaxed text-tome-ink pt-1">${item.questionSentence}</p>
+                        <span class="inline-block font-jp text-xs px-2.5 py-0.5 rounded bg-tome-parchment text-tome-sepia border border-tome-line">${item.pos || '文法'}</span>
+                        <p class="font-serif text-[17px] leading-relaxed text-tome-ink pt-1">${item.questionSentence}</p>
                     </div>` : `
                     <div class="text-center py-1">
-                        <span class="inline-block text-xs px-2.5 py-0.5 rounded bg-tome-parchment text-tome-sepia border border-tome-line mb-2.5">${item.pos || '語彙'}</span>
-                        <h2 class="en-speech-target font-semibold text-tome-ink tracking-wide text-3xl leading-snug">${item.term}</h2>
+                        <span class="inline-block font-jp text-xs px-2.5 py-0.5 rounded bg-tome-parchment text-tome-sepia border border-tome-line mb-2.5">${item.pos || '語彙'}</span>
+                        <h2 class="font-display font-semibold text-tome-ink tracking-wide text-3xl leading-snug">${item.term}</h2>
                     </div>
                     ${examples.length > 0 ? `
                     <div class="mt-4 pt-3.5 border-t border-tome-line">
-                        <div class="grid grid-cols-3 gap-2">
-                            ${examples.slice(0, 3).map((_, idx) => `<button onclick="toggleExample(${idx})" class="py-1.5 px-2 rounded-lg text-xs border transition active:scale-95 ${session.activeExampleIdx === idx ? 'bg-tome-leather text-tome-paper border-tome-leather font-medium' : 'bg-tome-paper text-tome-sepia border-tome-line hover:text-tome-ink'}">例文${idx + 1}</button>`).join('')}
+                        <div class="exs">
+                            ${examples.slice(0, 3).map((_, idx) => `<button onclick="toggleExample(${idx})" class="py-1.5 px-2 rounded-lg font-jp text-xs border transition active:scale-95 ${session.activeExampleIdx === idx ? 'bg-tome-leather text-tome-paper border-tome-leather font-medium' : 'bg-tome-paper text-tome-sepia border-tome-line hover:text-tome-ink'}">例文${idx + 1}</button>`).join('')}
                         </div>
-                        ${activeEx ? `<div class="mt-3 p-3.5 rounded-lg bg-tome-paper border border-tome-line"><p class="en-speech-target text-[16px] leading-relaxed text-tome-ink">${activeEx.en}</p></div>` : ''}
+                        ${(activeEx || (shown && examples[exIdx])) ? `<div class="exbox"><p class="font-serif">${(activeEx || examples[exIdx]).en}</p>${shown ? `<p class="ja">${(activeEx || examples[exIdx]).ja}</p>` : ''}</div>` : ''}
                     </div>` : ''}`}
                 </div>
-                ${!session.answered ? (
+                ${isGrammar && session.answered ? `<div class="opts">${item.options.map((o, i) => `<button disabled class="${i === item.answerIdx ? 'ok' : i === session.chosen ? 'ng' : ''}">${o}${i === item.answerIdx ? ' ○' : i === session.chosen ? ' ×' : ''}</button>`).join('')}</div>` : ''}
+                    ${!session.answered ? (
                     showChoicesUI ? `
-                    <div class="space-y-2">
-                        ${(item.options || []).map((opt, idx) => `<button onclick="handleOptionSelect(${idx})" class="w-full text-left px-4 py-3 rounded-xl bg-tome-vellum hover:bg-tome-parchment/70 border border-tome-line ${isGrammar ? 'text-base' : 'text-sm'} text-tome-ink transition active:scale-[0.99] flex items-center justify-between shadow-2xs"><span>${opt}</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded"></i></button>`).join('')}
-                        <button onclick="handleDontKnow()" class="w-full text-center px-4 py-3 rounded-xl bg-tome-parchment hover:bg-tome-line/70 border border-tome-line text-sm text-tome-sepia transition active:scale-[0.99]">${isGrammar ? 'わからなかった' : 'わからない'}</button>
+                    <div class="opts">
+                        ${(item.options || []).map((opt, idx) => `<button onclick="handleOptionSelect(${idx})" class="w-full text-left px-4 py-3 rounded-xl bg-tome-vellum hover:bg-tome-parchment/70 border border-tome-line ${isGrammar ? 'font-serif text-base' : 'font-jp text-sm'} text-tome-ink transition active:scale-[0.99] flex items-center justify-between shadow-2xs"><span>${opt}</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded"></i></button>`).join('')}
+                        <button onclick="handleDontKnow()" class="w-full text-center px-4 py-3 rounded-xl bg-tome-parchment hover:bg-tome-line/70 border border-tome-line font-jp text-sm text-tome-sepia transition active:scale-[0.99]">${isGrammar ? 'わからなかった' : 'わからない'}</button>
                     </div>` : `
                     <div class="space-y-3">
-                        ${!session.revealedNoChoice ? `<button onclick="revealNoChoiceAnswer()" class="w-full py-3.5 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 font-semibold text-sm shadow-xs hover:opacity-95 active:scale-[0.99] transition">正解をチェック</button>` : `
+                        ${!session.revealedNoChoice ? `<button onclick="revealNoChoiceAnswer()" class="w-full py-3.5 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 font-jp font-semibold text-sm shadow-xs hover:opacity-95 active:scale-[0.99] transition">正解をチェック</button>` : `
                         <div class="bg-tome-vellum rounded-xl p-5 border border-tome-line shadow-xs space-y-4 page-enter">
                             <div class="flex items-center justify-between border-b border-tome-line pb-3">
-                                <span class="text-xs text-tome-sepia">正解・解説</span>
-                                <button onclick="toggleItemCheck('${session.mode}', '${item.id}')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs transition ${isChecked ? 'bg-tome-brass text-tome-paper border-tome-brass font-semibold' : 'bg-tome-paper text-tome-sepia border-tome-line hover:text-tome-ink'}"><i data-lucide="bookmark" class="w-3.5 h-3.5 ${isChecked ? 'fill-current' : ''}"></i><span>あとで復習</span></button>
+                                <span class="font-jp text-xs text-tome-sepia">正解・解説</span>
+                                <button onclick="toggleItemCheck('${session.mode}', '${item.id}')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-jp text-xs transition ${isChecked ? 'bg-tome-brass text-tome-paper border-tome-brass font-semibold' : 'bg-tome-paper text-tome-sepia border-tome-line hover:text-tome-ink'}"><i data-lucide="bookmark" class="w-3.5 h-3.5 ${isChecked ? 'fill-current' : ''}"></i><span>あとで復習</span></button>
                             </div>
-                            <div><span class="text-[11px] text-tome-faded">正解</span><p class="font-semibold text-lg text-tome-ink mt-0.5">${item.meaning}</p></div>
-                            ${(activeEx || fallbackEx) ? `<div class="bg-tome-paper rounded-lg p-3.5 border border-tome-line space-y-2"><p class="en-speech-target text-[15px] leading-relaxed text-tome-ink">${(activeEx || fallbackEx).en}</p><p class="text-xs leading-relaxed text-tome-sepia border-t border-tome-line pt-2">${(activeEx || fallbackEx).ja}</p></div>` : ''}
+                            <div><span class="font-jp text-[11px] text-tome-faded">正解</span><p class="font-jp font-semibold text-lg text-tome-ink mt-0.5">${item.meaning}</p></div>
+                            ${!isGrammar ? synHtml : (activeEx || fallbackEx) ? `<div class="bg-tome-paper rounded-lg p-3.5 border border-tome-line space-y-2"><p class="font-serif italic text-[15px] leading-relaxed text-tome-ink">${(activeEx || fallbackEx).en}</p><p class="font-jp text-xs leading-relaxed text-tome-sepia border-t border-tome-line pt-2">${(activeEx || fallbackEx).ja}</p></div>` : ''}
                             <div class="grid grid-cols-2 gap-2 pt-1">
-                                <button onclick="handleSelfEval(true)" class="py-3 px-3 rounded-xl bg-tome-vellum border border-tome-mahogany text-tome-mahogany font-semibold text-sm hover:bg-tome-mahogany/10 active:scale-[0.98] transition">わかった</button>
-                                <button onclick="handleSelfEval(false)" class="py-3 px-3 rounded-xl bg-tome-vellum border border-tome-mahogany text-tome-mahogany font-semibold text-sm hover:bg-tome-mahogany/10 active:scale-[0.98] transition">わからなかった</button>
+                                <button onclick="handleSelfEval(true)" class="py-3 px-3 rounded-xl bg-tome-vellum border border-tome-mahogany text-tome-mahogany font-jp font-semibold text-sm hover:bg-tome-mahogany/10 active:scale-[0.98] transition">わかった</button>
+                                <button onclick="handleSelfEval(false)" class="py-3 px-3 rounded-xl bg-tome-vellum border border-tome-mahogany text-tome-mahogany font-jp font-semibold text-sm hover:bg-tome-mahogany/10 active:scale-[0.98] transition">わからなかった</button>
                             </div>
                         </div>`}
                     </div>`
                 ) : `
                 <div class="bg-tome-vellum rounded-xl p-5 border border-tome-line shadow-xs space-y-4 page-enter">
                     <div class="flex items-center justify-between border-b border-tome-line pb-3">
-                        <div>${session.isCorrect ? `<span class="px-2.5 py-1 rounded bg-tome-verdigris/15 text-tome-verdigris border border-tome-verdigris/30 font-semibold text-xs">正解</span>` : `<span class="px-2.5 py-1 rounded bg-tome-mahogany/15 text-tome-mahogany border border-tome-mahogany/30 font-semibold text-xs">不正解</span>`}</div>
-                        <button onclick="toggleItemCheck('${session.mode}', '${item.id}')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs transition ${isChecked ? 'bg-tome-brass text-tome-paper border-tome-brass font-semibold' : 'bg-tome-paper text-tome-sepia border-tome-line hover:text-tome-ink'}"><i data-lucide="bookmark" class="w-3.5 h-3.5 ${isChecked ? 'fill-current' : ''}"></i><span>あとで復習</span></button>
+                        <div>${session.isCorrect ? `<span class="px-2.5 py-1 rounded bg-tome-verdigris/15 text-tome-verdigris border border-tome-verdigris/30 font-jp font-semibold text-xs">正解</span>` : `<span class="px-2.5 py-1 rounded bg-tome-mahogany/15 text-tome-mahogany border border-tome-mahogany/30 font-jp font-semibold text-xs">不正解</span>`}</div>
+                        <button onclick="toggleItemCheck('${session.mode}', '${item.id}')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border font-jp text-xs transition ${isChecked ? 'bg-tome-brass text-tome-paper border-tome-brass font-semibold' : 'bg-tome-paper text-tome-sepia border-tome-line hover:text-tome-ink'}"><i data-lucide="bookmark" class="w-3.5 h-3.5 ${isChecked ? 'fill-current' : ''}"></i><span>あとで復習</span></button>
                     </div>
-                    <div><span class="text-[11px] text-tome-faded">正解</span><p class="font-semibold text-lg text-tome-ink mt-0.5">${item.meaning}</p></div>
-                    ${item.explanation ? `<div class="bg-tome-parchment/60 rounded-lg p-3.5 border border-tome-line space-y-1.5"><div class="flex items-center gap-1.5"><span class="font-semibold text-xs text-tome-mahogany">文法解説</span><span class="text-xs text-tome-sepia">（${item.term}）</span></div><p class="text-xs leading-relaxed text-tome-ink">${item.explanation}</p></div>` : ''}
-                    ${(activeEx || fallbackEx) ? `<div class="bg-tome-paper rounded-lg p-3.5 border border-tome-line space-y-2"><p class="en-speech-target text-[15px] leading-relaxed text-tome-ink">${(activeEx || fallbackEx).en}</p><p class="text-xs leading-relaxed text-tome-sepia border-t border-tome-line pt-2">${(activeEx || fallbackEx).ja}</p></div>` : ''}
-                    <button onclick="nextQuestion()" class="w-full py-3 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 font-semibold text-sm shadow-xs hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2"><span>${currentNum < total ? '次の問題へ' : '結果を見る'}</span><i data-lucide="arrow-right" class="w-4 h-4 text-tome-brass"></i></button>
+                    <div><span class="font-jp text-[11px] text-tome-faded">正解</span><p class="font-jp font-semibold text-lg text-tome-ink mt-0.5">${item.meaning}</p></div>
+                    ${item.explanation ? `<div class="bg-tome-parchment/60 rounded-lg p-3.5 border border-tome-line space-y-1.5"><div class="flex items-center gap-1.5"><span class="font-jp font-semibold text-xs text-tome-mahogany">文法解説</span><span class="font-display text-xs text-tome-sepia">（${item.term}）</span></div><p class="font-jp text-xs leading-relaxed text-tome-ink">${item.explanation}</p></div>` : ''}
+                    ${!isGrammar ? synHtml : (activeEx || fallbackEx) ? `<div class="bg-tome-paper rounded-lg p-3.5 border border-tome-line space-y-2"><p class="font-serif italic text-[15px] leading-relaxed text-tome-ink">${(activeEx || fallbackEx).en}</p><p class="font-jp text-xs leading-relaxed text-tome-sepia border-t border-tome-line pt-2">${(activeEx || fallbackEx).ja}</p></div>` : ''}
+                    <button onclick="nextQuestion()" class="w-full py-3 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 font-jp font-semibold text-sm shadow-xs hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2"><span>${currentNum < total ? '次の問題へ' : '結果を見る'}</span><i data-lucide="arrow-right" class="w-4 h-4 text-tome-brass"></i></button>
                 </div>`}
             </div>`;
         }
@@ -1108,25 +1077,25 @@
             return `
             <div class="space-y-4 page-enter">
                 <div class="bg-tome-vellum rounded-xl p-5 border border-tome-line shadow-xs text-center">
-                    <span class="text-xs text-tome-sepia">正答率</span>
-                    <div class="flex items-baseline justify-center gap-1 my-1"><span class="text-5xl font-semibold text-tome-ink">${accuracy}</span><span class="text-xl font-semibold text-tome-mahogany">%</span></div>
-                    <p class="text-sm text-tome-sepia">${correctCount} / ${total}</p>
+                    <span class="font-jp text-xs text-tome-sepia">正答率</span>
+                    <div class="flex items-baseline justify-center gap-1 my-1"><span class="font-display text-5xl font-semibold text-tome-ink">${accuracy}</span><span class="font-display text-xl font-semibold text-tome-mahogany">%</span></div>
+                    <p class="font-display text-sm text-tome-sepia">${correctCount} / ${total}</p>
                 </div>
                 <div class="space-y-2">
                     ${session.results.map(res => {
                         const isChecked = state.checked[session.mode].includes(res.item.id);
                         return `<div class="bg-tome-vellum rounded-xl p-3 border border-tome-line shadow-2xs flex items-center justify-between gap-3">
                             <div class="flex items-center gap-3 min-w-0">
-                                <span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs shrink-0 ${res.isCorrect ? 'bg-tome-verdigris/15 text-tome-verdigris border-tome-verdigris/40' : 'bg-tome-mahogany/15 text-tome-mahogany border-tome-mahogany/40'}">${res.isCorrect ? '○' : '×'}</span>
-                                <div class="min-w-0"><div class="flex items-center gap-1.5"><span class="font-semibold text-base text-tome-ink truncate">${res.item.term}</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-tome-parchment text-tome-sepia border border-tome-line shrink-0">${res.item.pos || ''}</span></div><p class="text-xs text-tome-sepia truncate mt-0.5">${res.item.meaning}</p></div>
+                                <span class="w-6 h-6 rounded-full border flex items-center justify-center font-jp text-xs shrink-0 ${res.isCorrect ? 'bg-tome-verdigris/15 text-tome-verdigris border-tome-verdigris/40' : 'bg-tome-mahogany/15 text-tome-mahogany border-tome-mahogany/40'}">${res.isCorrect ? '○' : '×'}</span>
+                                <div class="min-w-0"><div class="flex items-center gap-1.5"><span class="font-display font-semibold text-base text-tome-ink truncate">${res.item.term}</span><span class="font-jp text-[10px] px-1.5 py-0.5 rounded bg-tome-parchment text-tome-sepia border border-tome-line shrink-0">${res.item.pos || ''}</span></div><p class="font-jp text-xs text-tome-sepia truncate mt-0.5">${res.item.meaning}</p></div>
                             </div>
                             <button onclick="toggleItemCheck('${session.mode}', '${res.item.id}')" class="p-2 rounded-lg border shrink-0 transition ${isChecked ? 'bg-tome-brass text-tome-paper border-tome-brass' : 'bg-tome-paper text-tome-faded border-tome-line hover:text-tome-ink'}" aria-label="チェック"><i data-lucide="bookmark" class="w-4 h-4 ${isChecked ? 'fill-current' : ''}"></i></button>
                         </div>`;
                     }).join('')}
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button onclick="startStudySession('${session.mode}', '${session.title}', '${session.filterType || 'all'}', ${session.score ? `'${session.score}'` : 'null'}, ${session.startNo ?? 'null'}, ${session.endNo ?? 'null'})" class="py-3 px-4 rounded-xl bg-tome-vellum border border-tome-line text-tome-ink font-semibold text-xs hover:bg-tome-parchment/60 transition">もう一度解く</button>
-                    <button onclick="goBack()" class="py-3 px-4 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 font-semibold text-xs shadow-xs hover:opacity-95 transition">戻る</button>
+                    <button onclick="startStudySession('${session.mode}', '${session.title}', '${session.filterType || 'all'}', ${session.score ? `'${session.score}'` : 'null'}, ${session.startNo ?? 'null'}, ${session.endNo ?? 'null'})" class="py-3 px-4 rounded-xl bg-tome-vellum border border-tome-line text-tome-ink font-jp font-semibold text-xs hover:bg-tome-parchment/60 transition">もう一度解く</button>
+                    <button onclick="goBack()" class="py-3 px-4 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 font-jp font-semibold text-xs shadow-xs hover:opacity-95 transition">戻る</button>
                 </div>
             </div>`;
         }
@@ -1139,7 +1108,7 @@
             <div class="space-y-3 page-enter">
                 ${savedBook && savedChapter && state.booksLibrary[savedBook]?.chapters?.[savedChapter] ? `
                 <button onclick="navigate('reader', { bookKey: '${savedBook.replace(/'/g, "\\'")}', chapterTitle: '${savedChapter.replace(/'/g, "\\'")}', restoreScroll: true })" class="w-full bg-tome-mahogany/10 hover:bg-tome-mahogany/15 border border-tome-mahogany/30 rounded-xl px-4 py-3 flex items-center justify-between transition">
-                    <div class="flex items-center gap-2 min-w-0"><i data-lucide="bookmark" class="w-4 h-4 text-tome-mahogany fill-current shrink-0"></i><span class="text-xs font-semibold text-tome-mahogany truncate">続きから読む（${state.booksLibrary[savedBook].jaTitle} · ${savedChapter}）</span></div>
+                    <div class="flex items-center gap-2 min-w-0"><i data-lucide="bookmark" class="w-4 h-4 text-tome-mahogany fill-current shrink-0"></i><span class="font-jp text-xs font-semibold text-tome-mahogany truncate">続きから読む（${state.booksLibrary[savedBook].jaTitle} · ${savedChapter}）</span></div>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-tome-mahogany shrink-0"></i>
                 </button>` : ''}
                 ${bookKeys.map(bookKey => {
@@ -1149,18 +1118,21 @@
                     const safeBookKey = bookKey.replace(/'/g, "\\'");
                     return `
                     <div class="bg-tome-vellum rounded-xl border border-tome-line shadow-xs overflow-hidden">
-                        <button onclick="toggleBookAccordion('${safeBookKey}')" class="w-full bg-tome-leather text-tome-paper p-4 border-b border-tome-brass/45 flex items-center justify-between text-left gap-3">
-                            <div class="min-w-0 flex-1"><h2 class="font-semibold text-lg tracking-wide leading-snug">${book.jaTitle || bookKey}</h2><p class="text-sm text-tome-paper/75 leading-snug mt-0.5">${bookKey}</p></div>
-                            <i data-lucide="chevron-down" class="w-4 h-4 text-tome-brass shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
+                        <button onclick="toggleBookAccordion('${safeBookKey}')" class="w-full bg-tome-leather text-tome-paper p-4 border-b border-tome-brass/45 flex items-center justify-between text-left">
+                            <div class="min-w-0 pr-2"><h2 class="font-jp font-semibold text-lg tracking-wide truncate">${book.jaTitle || bookKey}</h2><p class="font-display italic text-sm text-tome-paper/75 truncate">${bookKey}</p></div>
+                            <div class="flex items-center gap-2 shrink-0"><span class="font-display text-xs px-2.5 py-1 rounded border border-tome-brass/40 text-tome-brass">${book.author || 'Conan Doyle'}</span><i data-lucide="chevron-down" class="w-4 h-4 text-tome-brass transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i></div>
                         </button>
-                        ${isOpen ? `<div class="p-2.5 space-y-1.5">${chapterKeys.map(ch => {
+                        ${isOpen ? `<div class="p-2.5 space-y-1.5">${chapterKeys.map((ch, n) => {
+                            const partOf = k => ((k || '').match(/^第.部/) || [''])[0], part = partOf(ch);
+                            const open = part && part !== partOf(chapterKeys[n - 1]) ? `<div class="part"><div class="part-t">${part}</div>` : '';
+                            const close = part && part !== partOf(chapterKeys[n + 1]) ? '</div>' : '';
                             const meta = book.chapters[ch];
                             const isBookmarked = savedBook === bookKey && savedChapter === ch;
                             const safeCh = ch.replace(/'/g, "\\'");
-                            return `<button onclick="navigate('reader', { bookKey: '${safeBookKey}', chapterTitle: '${safeCh}', restoreScroll: ${isBookmarked ? 'true' : 'false'} })" class="w-full bg-tome-paper hover:bg-tome-parchment/70 active:scale-[0.99] transition rounded-lg px-4 py-3 border border-tome-line flex items-center justify-between text-left gap-3">
-                                <div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-medium text-sm text-tome-ink">${ch}</span>${meta?.jaTitle ? `<span class="text-xs text-tome-sepia">― ${meta.jaTitle}</span>` : ''}${isBookmarked ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-tome-brass/20 text-tome-leather border border-tome-brass/40">しおり</span>` : ''}</div>${meta?.enTitle ? `<span class="text-xs text-tome-faded truncate block mt-0.5">${meta.enTitle}</span>` : ''}</div>
+                            return open + `<button onclick="navigate('reader', { bookKey: '${safeBookKey}', chapterTitle: '${safeCh}', restoreScroll: ${isBookmarked ? 'true' : 'false'} })" class="w-full bg-tome-paper hover:bg-tome-parchment/70 active:scale-[0.99] transition rounded-lg px-4 py-3 border border-tome-line flex items-center justify-between text-left gap-3">
+                                <div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-jp font-medium text-sm text-tome-ink">${ch.replace(/^第.部\s*/, '')}</span>${meta?.jaTitle ? `<span class="font-jp text-xs text-tome-sepia">― ${meta.jaTitle}</span>` : ''}${isBookmarked ? `<span class="font-jp text-[10px] px-1.5 py-0.5 rounded bg-tome-brass/20 text-tome-leather border border-tome-brass/40">しおり</span>` : ''}</div>${meta?.enTitle ? `<span class="font-serif italic text-xs text-tome-faded truncate block mt-0.5">${meta.enTitle}</span>` : ''}</div>
                                 <i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded shrink-0"></i>
-                            </button>`;
+                            </button>` + close;
                         }).join('')}</div>` : ''}
                     </div>`;
                 }).join('')}
@@ -1192,12 +1164,12 @@
             <div class="space-y-3.5 page-enter relative">
                 <div class="sticky top-0 z-10 bg-tome-vellum/95 backdrop-blur-xs rounded-xl border border-tome-line shadow-xs overflow-hidden">
                     <div class="px-3.5 py-2 flex items-center justify-between gap-2">
-                        <div class="min-w-0"><span class="text-sm text-tome-sepia truncate block">${chapter.enTitle || activeChKey}</span>${chapter.jaTitle ? `<span class="text-[11px] text-tome-faded truncate block">${chapter.jaTitle}</span>` : ''}</div>
+                        <div class="min-w-0"><span class="font-display italic text-sm text-tome-sepia truncate block">${chapter.enTitle || activeChKey}</span>${chapter.jaTitle ? `<span class="font-jp text-[11px] text-tome-faded truncate block">${chapter.jaTitle}</span>` : ''}</div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <div class="inline-flex items-center rounded border border-tome-line overflow-hidden bg-tome-paper">
-                                ${[{ key: 'sm', label: '小' }, { key: 'md', label: '中' }, { key: 'lg', label: '大' }].map(opt => `<button onclick="setReaderFontSize('${opt.key}')" class="px-2 py-1 text-[11px] transition ${state.readerFontSize === opt.key ? 'bg-tome-leather text-tome-paper font-semibold' : 'text-tome-sepia hover:text-tome-ink'}">${opt.label}</button>`).join('')}
+                                ${[{ key: 'sm', label: '小' }, { key: 'md', label: '中' }, { key: 'lg', label: '大' }].map(opt => `<button onclick="setReaderFontSize('${opt.key}')" class="px-2 py-1 font-jp text-[11px] transition ${state.readerFontSize === opt.key ? 'bg-tome-leather text-tome-paper font-semibold' : 'text-tome-sepia hover:text-tome-ink'}">${opt.label}</button>`).join('')}
                             </div>
-                            <button onclick="toggleParagraphTranslation()" class="px-2.5 py-1 rounded border text-[11px] transition shrink-0 ${state.showParagraphTranslation ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}">和訳: ${state.showParagraphTranslation ? '表示' : '非表示'}</button>
+                            <button onclick="toggleParagraphTranslation()" class="px-2.5 py-1 rounded border font-jp text-[11px] transition shrink-0 ${state.showParagraphTranslation ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}">和訳: ${state.showParagraphTranslation ? '表示' : '非表示'}</button>
                         </div>
                     </div>
                     <div class="w-full h-[2px] bg-tome-line/60"><div id="reader-progress-bar" class="h-full bg-tome-mahogany transition-all duration-150" style="width: 0%;"></div></div>
@@ -1205,60 +1177,17 @@
                 <div class="bg-tome-vellum rounded-xl p-5 border border-tome-line shadow-xs divide-y divide-tome-line">
                     ${(chapter.paragraphs || []).map((p, idx) => `
                         <div class="${idx === 0 ? 'pb-5' : idx === chapter.paragraphs.length - 1 ? 'pt-5' : 'py-5'} space-y-2.5">
-                            <p class="en-speech-target ${fontClasses.en} text-tome-ink">${formatParagraph(p.en || '')}</p>
-                            ${state.showParagraphTranslation && p.ja ? `<p class="${fontClasses.ja} text-tome-sepia">${p.ja.replace(/\n/g, '<br>')}</p>` : ''}
+                            <p class="font-serif ${fontClasses.en} text-tome-ink">${formatParagraph(p.en || '')}</p>
+                            ${state.showParagraphTranslation && p.ja ? `<p class="font-jp ${fontClasses.ja} text-tome-sepia">${p.ja.replace(/\n/g, '<br>')}</p>` : ''}
                         </div>
                     `).join('')}
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-1">
-                    ${prevCh ? `<button onclick="goToChapter('${safeBookKey}', '${prevCh.replace(/'/g, "\\'")}')" class="flex-1 py-3 px-3 rounded-xl bg-tome-vellum text-tome-ink border border-tome-line hover:bg-tome-parchment/70 active:scale-[0.99] text-xs font-semibold transition flex items-center justify-center gap-1.5"><i data-lucide="chevron-left" class="w-4 h-4"></i><span class="truncate">${prevCh}へ</span></button>` : `<div class="flex-1"></div>`}
-                    ${nextCh ? `<button onclick="goToChapter('${safeBookKey}', '${nextCh.replace(/'/g, "\\'")}')" class="flex-1 py-3 px-3 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 hover:opacity-95 active:scale-[0.99] text-xs font-semibold transition flex items-center justify-center gap-1.5"><span class="truncate">${nextCh}へ</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-brass"></i></button>` : `<button onclick="navigate('books')" class="flex-1 py-3 px-3 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 hover:opacity-95 active:scale-[0.99] text-xs font-semibold transition flex items-center justify-center gap-1.5"><span>章一覧へ戻る</span></button>`}
+                    ${prevCh ? `<button onclick="goToChapter('${safeBookKey}', '${prevCh.replace(/'/g, "\\'")}')" class="flex-1 py-3 px-3 rounded-xl bg-tome-vellum text-tome-ink border border-tome-line hover:bg-tome-parchment/70 active:scale-[0.99] font-jp text-xs font-semibold transition flex items-center justify-center gap-1.5"><i data-lucide="chevron-left" class="w-4 h-4"></i><span class="truncate">${prevCh}へ</span></button>` : `<div class="flex-1"></div>`}
+                    ${nextCh ? `<button onclick="goToChapter('${safeBookKey}', '${nextCh.replace(/'/g, "\\'")}')" class="flex-1 py-3 px-3 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 hover:opacity-95 active:scale-[0.99] font-jp text-xs font-semibold transition flex items-center justify-center gap-1.5"><span class="truncate">${nextCh}へ</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-brass"></i></button>` : `<button onclick="navigate('books')" class="flex-1 py-3 px-3 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 hover:opacity-95 active:scale-[0.99] font-jp text-xs font-semibold transition flex items-center justify-center gap-1.5"><span>章一覧へ戻る</span></button>`}
                 </div>
                 <button id="reader-scroll-top-btn" onclick="scrollToReaderTop()" class="fixed bottom-20 right-5 sm:right-[calc(50%-190px)] z-30 w-10 h-10 rounded-full bg-tome-leather text-tome-brass border border-tome-brass/60 shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200 hover:opacity-95 active:scale-95" aria-label="先頭へ戻る"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
             </div>`;
-        }
-
-        function initSwipeNavigation() {
-            const container = document.getElementById('app-container');
-            if (!container) return;
-            let touchStartX = 0;
-            let touchStartY = 0;
-            let edgeSwipe = null;
-            const EDGE_THRESHOLD = 44;
-            const MIN_SWIPE_X = 65;
-
-            container.addEventListener('touchstart', (e) => {
-                if (e.touches.length !== 1) return;
-                const touch = e.touches[0];
-                const rect = container.getBoundingClientRect();
-                const relX = touch.clientX - rect.left;
-                touchStartX = touch.clientX;
-                touchStartY = touch.clientY;
-
-                if (relX <= EDGE_THRESHOLD) {
-                    edgeSwipe = 'back';
-                } else if (relX >= rect.width - EDGE_THRESHOLD) {
-                    edgeSwipe = 'forward';
-                } else {
-                    edgeSwipe = null;
-                }
-            }, { passive: true });
-
-            container.addEventListener('touchend', (e) => {
-                if (!edgeSwipe || e.changedTouches.length !== 1) return;
-                const touch = e.changedTouches[0];
-                const dx = touch.clientX - touchStartX;
-                const dy = touch.clientY - touchStartY;
-
-                if (Math.abs(dx) >= MIN_SWIPE_X && Math.abs(dx) > Math.abs(dy) * 1.4) {
-                    if (edgeSwipe === 'back' && dx > 0) {
-                        goBack();
-                    } else if (edgeSwipe === 'forward' && dx < 0) {
-                        goForward();
-                    }
-                }
-                edgeSwipe = null;
-            }, { passive: true });
         }
 
         let scrollSaveTimer = null;
@@ -1266,7 +1195,6 @@
             loadLocalState();
             render();
             loadExternalData();
-            initSwipeNavigation();
             const main = document.getElementById('main-content');
             if (main) {
                 main.addEventListener('scroll', () => {
@@ -1293,106 +1221,19 @@ try{const r=await window.fetch('./holmes_grammar.tsv');if(!r.ok){$('lm').textCon
 try{localStorage.setItem('bse_pw',p)}catch(e){}$('lock').remove();window.__boot()}
 $('lf').onsubmit=e=>{e.preventDefault();unlock($('lp').value.trim())};
 addEventListener('load',()=>{let s;try{s=localStorage.getItem('bse_pw')}catch(e){}if(s)unlock(s)})})();</script>
-<script id="tts">
-(() => {
-    if (!('speechSynthesis' in window)) return;
-    let currentBtn = null;
-    let activeUtterances = [];
-    let cachedVoice = null;
-
-    function resolveVoice() {
-        if (cachedVoice) return cachedVoice;
-        const voices = speechSynthesis.getVoices();
-        cachedVoice =
-            voices.find(v => v.lang === 'en-US' && v.default) ||
-            voices.find(v => v.lang.replace('_', '-').toLowerCase() === 'en-us') ||
-            voices.find(v => v.lang.toLowerCase().startsWith('en')) ||
-            null;
-        return cachedVoice;
-    }
-
-    if (typeof speechSynthesis.onvoiceschanged !== 'undefined') {
-        speechSynthesis.onvoiceschanged = resolveVoice;
-    }
-
-    function stopSpeech() {
-        currentBtn = null;
-        activeUtterances = [];
-        try {
-            speechSynthesis.cancel();
-        } catch (e) {}
-    }
-
-    function speak(text, btn) {
-        const isSame = currentBtn === btn && (speechSynthesis.speaking || speechSynthesis.pending);
-        stopSpeech();
-        if (isSame) return;
-
-        currentBtn = btn;
-        const cleaned = text.replace(/\(\s*\)/g, ' blank ').replace(/\s+/g, ' ').trim();
-        if (!cleaned) return;
-
-        const parts = cleaned.match(/[^.!?;]+[.!?;]*["”’]?/g) || [cleaned];
-        const voice = resolveVoice();
-
-        parts.forEach((part, idx) => {
-            const chunk = part.trim();
-            if (!chunk) return;
-            const u = new SpeechSynthesisUtterance(chunk);
-            u.lang = 'en-US';
-            u.rate = 0.9;
-            if (voice) u.voice = voice;
-            u.onend = () => {
-                if (idx === parts.length - 1 && currentBtn === btn) {
-                    currentBtn = null;
-                    activeUtterances = [];
-                }
-            };
-            u.onerror = () => {
-                if (currentBtn === btn) {
-                    currentBtn = null;
-                    activeUtterances = [];
-                }
-            };
-            activeUtterances.push(u);
-            speechSynthesis.speak(u);
-        });
-    }
-
-    function addButtons() {
-        document.querySelectorAll('#main-content .en-speech-target, #word-sheet-card span.text-xl').forEach(el => {
-            if (el.dataset.tts) return;
-            el.dataset.tts = '1';
-            const t = el.textContent.trim();
-            if (!/^[^぀-ヿ一-鿿]*[A-Za-z][^぀-ヿ一-鿿]*$/.test(t)) return;
-
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'tts-btn';
-            b.setAttribute('aria-label', '読み上げ');
-            b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
-            b.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;margin:4px 0 0;padding:8px 12px 8px 0;border:0;background:none;color:#777;min-width:36px;min-height:36px';
-
-            b.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                speak(el.textContent, b);
-            });
-
-            el.after(b);
-        });
-    }
-
-    document.addEventListener('click', (e) => {
-        const b = e.target.closest('button');
-        if (b && !b.classList.contains('tts-btn')) {
-            stopSpeech();
-        }
-    }, true);
-
-    new MutationObserver(addButtons).observe(document.body, { childList: true, subtree: true });
-    addButtons();
-})();
-</script>
+<script id="tts">(()=>{if(!('speechSynthesis' in window))return;let current=null;
+const stop=()=>{current=null;if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()};
+function speak(text,btn){const same=current===btn;stop();if(same)return;current=btn;
+const parts=text.replace(/\(\s*\)/g,' blank ').match(/[^.!?;]+[.!?;]*["”’]?/g)||[text];
+const voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='en-US');
+parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='en-US';u.rate=0.9;if(voice)u.voice=voice;
+if(i===parts.length-1)u.onend=()=>{if(current===btn)current=null};speechSynthesis.speak(u)})}
+window.sayQuestion=()=>{const s=state.studySession;if(!s)return;const it=s.items[s.currentIndex];stop();speak(s.mode==='grammar'?it.questionSentence:it.term,'auto')};
+function add(){document.querySelectorAll('#main-content p.font-serif, #main-content h2.font-display, #word-sheet-card span.text-xl').forEach(el=>{
+if(el.dataset.tts)return;el.dataset.tts='1';const t=el.textContent.trim();if(!/^[^\u3040-\u30ff\u4e00-\u9fff]*[A-Za-z][^\u3040-\u30ff\u4e00-\u9fff]*$/.test(t))return;
+const b=document.createElement('button');b.type='button';b.className='tts-btn';b.setAttribute('aria-label','読み上げ');b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';b.style.cssText='display:block;margin:2px 0;padding:8px 8px 8px 0;border:0;background:none;color:#777';
+b.onclick=e=>{e.stopPropagation();speak(el.textContent,b)};el.after(b)})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('tts-btn'))stop()},true);
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})();</script>
 </body>
 </html>
