@@ -1217,9 +1217,9 @@ parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='en-
 if(i===parts.length-1)u.onend=()=>{if(current===btn)current=null};speechSynthesis.speak(u)})}
 function add(){document.querySelectorAll('#main-content p.font-serif, #main-content h2.font-display, #word-sheet-card span.text-xl').forEach(el=>{
 if(el.dataset.tts)return;el.dataset.tts='1';const t=el.textContent.trim();if(!/^[^\u3040-\u30ff\u4e00-\u9fff]*[A-Za-z][^\u3040-\u30ff\u4e00-\u9fff]*$/.test(t))return;
-const b=document.createElement('button');b.type='button';b.textContent='🔊 読み上げ';b.style.cssText='display:inline-block;margin:6px 0;padding:6px 12px;border:1px solid #998;border-radius:8px;font-size:13px';
+const b=document.createElement('button');b.type='button';b.className='tts-btn';b.setAttribute('aria-label','読み上げ');b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';b.style.cssText='display:block;margin:2px 0;padding:8px 8px 8px 0;border:0;background:none;color:#777';
 b.onclick=e=>{e.stopPropagation();speak(el.textContent,b)};el.after(b)})}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.textContent.startsWith('🔊'))stop()},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('tts-btn'))stop()},true);
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})();</script>
 </body>
 </html>
