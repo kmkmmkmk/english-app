@@ -89,7 +89,27 @@ html,body{height:100%;margin:0;overflow:hidden}body{background:#2b1d16}
 .part{border:1px solid #b9a98a;border-radius:14px;padding:10px;margin:8px 0}.part>button{margin-top:6px}.part-t{font-weight:700;padding:2px 6px}
 #side-bar{display:none;position:absolute;right:5px;top:calc(env(safe-area-inset-top) + 80px);bottom:110px;width:4px;background:#d8ccb4;border-radius:2px;z-index:25;pointer-events:none}
 #side-bar span{position:absolute;right:0;transform:translateY(-50%);font-size:10px;padding:3px 5px;border-radius:8px;background:#4A1F19;color:#fff}
-</style></head>
+
+:root{--bg:#e3e1bc;--card:#fbfdd9;--ink:#2a1505;--brown:#5a3000;--red:#a92a1c;--gold:#f3cc6e}
+#main-content,.bg-tome-paper{background-color:var(--bg)!important}
+.bg-tome-vellum,.bg-tome-parchment,[class*="bg-tome-parchment/"],nav,.exbox,.syn{background-color:var(--card)!important}
+.text-tome-ink{color:var(--ink)!important}.text-tome-sepia,.text-tome-faded{color:#6d5630!important}
+header#app-header,.bg-tome-leather{background-color:var(--brown)!important}
+body{background:var(--brown)}
+#main-content{padding:28px 24px 110px;line-height:1.9;letter-spacing:.02em;font-weight:500}
+#main-content h2{color:var(--brown)}#main-content .bg-tome-leather h2{color:#fff}
+#main-content .space-y-4>*+*{margin-top:28px}
+#main-content .opts{display:flex;flex-direction:column;gap:14px;margin:8px 0}
+#main-content .opts button{width:100%;min-height:58px;padding:13px 22px;border:2px solid var(--brown);border-radius:999px;background:var(--card);color:var(--ink);font-weight:700}
+#main-content .opts button:active{background:var(--gold);box-shadow:0 0 14px var(--gold)}
+#main-content .opts .ok{background:#dcebc4;border-color:#3d6b2a}#main-content .opts .ng{background:#f6d5c8;border-color:var(--red)}
+#main-content button[onclick^="handleDontKnow"]{display:flex!important;align-items:center;justify-content:center;width:auto!important;min-height:48px!important;margin:14px auto 0!important;align-self:center;padding:10px 40px!important;border-width:1px!important}
+#main-content button[onclick^="nextQuestion"],#main-content button[onclick^="revealNo"]{display:flex!important;align-items:center;justify-content:center;text-align:center;width:240px;margin:24px auto 8px;padding:15px 20px;border-radius:999px;background:var(--red)!important;color:#fff!important;border:3px solid #fff;box-shadow:0 0 0 3px var(--red),0 6px 12px #0004;font-weight:700}
+#main-content .truncate{white-space:normal!important;overflow:visible!important}
+.part{border:0;padding:0;margin:18px 0 0}.part-t{color:var(--brown);border-bottom:3px double var(--brown);margin-bottom:8px;text-align:center;font-size:17px}
+@media (display-mode:standalone){#app-header{padding-top:max(calc(env(safe-area-inset-top) + 16px),72px)!important}}
+.standalone #app-header{padding-top:max(calc(env(safe-area-inset-top) + 16px),72px)!important;backdrop-filter:none;filter:none}
+</style><script>if(navigator.standalone)document.documentElement.classList.add("standalone")</script></head>
 <body class="bg-[#14110E] min-h-screen flex items-center justify-center p-0 sm:p-4 font-serif text-tome-ink antialiased selection:bg-tome-brass/25 selection:text-tome-ink">
 
     <!-- 端末フレーム -->
@@ -562,6 +582,7 @@ html,body{height:100%;margin:0;overflow:hidden}body{background:#2b1d16}
         }
 
         function navigate(screen, params = {}) {
+            forward.length = 0;
             closeWordSheet();
             state.history.push({ screen: state.currentScreen, params: { ...state.params } });
             state.currentScreen = screen;
@@ -585,6 +606,23 @@ html,body{height:100%;margin:0;overflow:hidden}body{background:#2b1d16}
             const main = document.getElementById('main-content');
             if (main) { main.scrollTop = 0; updateReaderScrollUI(); }
         }
+
+        const forward = [];
+        function goForward() {
+            const next = forward.pop(); if (!next) return;
+            closeWordSheet(); state.history.push({ screen: state.currentScreen, params: { ...state.params } });
+            state.currentScreen = next.screen; state.params = next.params; render();
+            document.getElementById('main-content').scrollTop = 0;
+        }
+        let touch = null;
+        document.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null; }, { passive: true });
+        document.addEventListener('touchend', e => {
+            if (!touch || document.getElementById('lock')) return;
+            const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y, quick = Date.now() - touch.t < 700; touch = null;
+            if (!quick || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;
+            if (dx > 0 && state.currentScreen !== 'home') { forward.push({ screen: state.currentScreen, params: { ...state.params } }); goBack(); }
+            else if (dx < 0) goForward();
+        }, { passive: true });
 
         function goBack() {
             closeWordSheet();
@@ -875,7 +913,7 @@ html,body{height:100%;margin:0;overflow:hidden}body{background:#2b1d16}
                         ${days.map((day, idx) => `
                             <div class="flex flex-col items-center gap-1">
                                 <span class="font-jp text-[10px] text-tome-faded">${day}</span>
-                                <span class="w-6 h-6 rounded-full flex items-center justify-center font-display text-xs ${completed[idx] ? 'bg-tome-leather text-tome-brass font-bold' : 'bg-tome-paper text-tome-faded border border-tome-line'}">${completed[idx] ? '✓' : '·'}</span>
+                                <span class="w-6 h-6 rounded-full flex items-center justify-center font-display text-xs ${completed[idx] ? 'bg-tome-leather text-tome-brass font-bold' : 'bg-tome-paper text-tome-faded border border-tome-line'}">${completed[idx] ? '✓' : ''}</span>
                             </div>
                         `).join('')}
                     </div>
@@ -1036,7 +1074,7 @@ html,body{height:100%;margin:0;overflow:hidden}body{background:#2b1d16}
                     ${!session.answered ? (
                     showChoicesUI ? `
                     <div class="opts">
-                        ${(item.options || []).map((opt, idx) => `<button onclick="handleOptionSelect(${idx})" class="w-full text-left px-4 py-3 rounded-xl bg-tome-vellum hover:bg-tome-parchment/70 border border-tome-line ${isGrammar ? 'font-serif text-base' : 'font-jp text-sm'} text-tome-ink transition active:scale-[0.99] flex items-center justify-between shadow-2xs"><span>${opt}</span><i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded"></i></button>`).join('')}
+                        ${(item.options || []).map((opt, idx) => `<button onclick="handleOptionSelect(${idx})" class="w-full text-left px-4 py-3 rounded-xl bg-tome-vellum hover:bg-tome-parchment/70 border border-tome-line ${isGrammar ? 'font-serif text-base' : 'font-jp text-sm'} text-tome-ink transition active:scale-[0.99] flex items-center justify-between shadow-2xs"><span>${opt}</span></button>`).join('')}
                         <button onclick="handleDontKnow()" class="w-full text-center px-4 py-3 rounded-xl bg-tome-parchment hover:bg-tome-line/70 border border-tome-line font-jp text-sm text-tome-sepia transition active:scale-[0.99]">${isGrammar ? 'わからなかった' : 'わからない'}</button>
                     </div>` : `
                     <div class="space-y-3">
@@ -1063,7 +1101,7 @@ html,body{height:100%;margin:0;overflow:hidden}body{background:#2b1d16}
                     <div><span class="font-jp text-[11px] text-tome-faded">正解</span><p class="font-jp font-semibold text-lg text-tome-ink mt-0.5">${item.meaning}</p></div>
                     ${item.explanation ? `<div class="bg-tome-parchment/60 rounded-lg p-3.5 border border-tome-line space-y-1.5"><div class="flex items-center gap-1.5"><span class="font-jp font-semibold text-xs text-tome-mahogany">文法解説</span><span class="font-display text-xs text-tome-sepia">（${item.term}）</span></div><p class="font-jp text-xs leading-relaxed text-tome-ink">${item.explanation}</p></div>` : ''}
                     ${!isGrammar ? synHtml : (activeEx || fallbackEx) ? `<div class="bg-tome-paper rounded-lg p-3.5 border border-tome-line space-y-2"><p class="font-serif italic text-[15px] leading-relaxed text-tome-ink">${(activeEx || fallbackEx).en}</p><p class="font-jp text-xs leading-relaxed text-tome-sepia border-t border-tome-line pt-2">${(activeEx || fallbackEx).ja}</p></div>` : ''}
-                    <button onclick="nextQuestion()" class="w-full py-3 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 font-jp font-semibold text-sm shadow-xs hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2"><span>${currentNum < total ? '次の問題へ' : '結果を見る'}</span><i data-lucide="arrow-right" class="w-4 h-4 text-tome-brass"></i></button>
+                    <button onclick="nextQuestion()" class="w-full py-3 rounded-xl bg-tome-leather text-tome-paper border border-tome-brass/50 font-jp font-semibold text-sm shadow-xs hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2"><span>${currentNum < total ? '次の問題へ' : '結果を見る'}</span></button>
                 </div>`}
             </div>`;
         }
@@ -1108,7 +1146,7 @@ html,body{height:100%;margin:0;overflow:hidden}body{background:#2b1d16}
             <div class="space-y-3 page-enter">
                 ${savedBook && savedChapter && state.booksLibrary[savedBook]?.chapters?.[savedChapter] ? `
                 <button onclick="navigate('reader', { bookKey: '${savedBook.replace(/'/g, "\\'")}', chapterTitle: '${savedChapter.replace(/'/g, "\\'")}', restoreScroll: true })" class="w-full bg-tome-mahogany/10 hover:bg-tome-mahogany/15 border border-tome-mahogany/30 rounded-xl px-4 py-3 flex items-center justify-between transition">
-                    <div class="flex items-center gap-2 min-w-0"><i data-lucide="bookmark" class="w-4 h-4 text-tome-mahogany fill-current shrink-0"></i><span class="font-jp text-xs font-semibold text-tome-mahogany truncate">続きから読む（${state.booksLibrary[savedBook].jaTitle} · ${savedChapter}）</span></div>
+                    <div class="flex items-center gap-2 min-w-0"><i data-lucide="bookmark" class="w-4 h-4 text-tome-mahogany fill-current shrink-0"></i><span class="font-jp text-xs font-semibold text-tome-mahogany ">続きから読む（${state.booksLibrary[savedBook].jaTitle} · ${savedChapter}）</span></div>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-tome-mahogany shrink-0"></i>
                 </button>` : ''}
                 ${bookKeys.map(bookKey => {
@@ -1119,8 +1157,8 @@ html,body{height:100%;margin:0;overflow:hidden}body{background:#2b1d16}
                     return `
                     <div class="bg-tome-vellum rounded-xl border border-tome-line shadow-xs overflow-hidden">
                         <button onclick="toggleBookAccordion('${safeBookKey}')" class="w-full bg-tome-leather text-tome-paper p-4 border-b border-tome-brass/45 flex items-center justify-between text-left">
-                            <div class="min-w-0 pr-2"><h2 class="font-jp font-semibold text-lg tracking-wide truncate">${book.jaTitle || bookKey}</h2><p class="font-display italic text-sm text-tome-paper/75 truncate">${bookKey}</p></div>
-                            <div class="flex items-center gap-2 shrink-0"><span class="font-display text-xs px-2.5 py-1 rounded border border-tome-brass/40 text-tome-brass">${book.author || 'Conan Doyle'}</span><i data-lucide="chevron-down" class="w-4 h-4 text-tome-brass transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i></div>
+                            <div class="min-w-0 pr-2"><h2 class="font-jp font-semibold text-lg tracking-wide ">${book.jaTitle || bookKey}</h2><p class="font-display italic text-sm text-tome-paper/75 ">${bookKey}</p></div>
+                            <div class="flex items-center gap-2 shrink-0"><i data-lucide="chevron-down" class="w-4 h-4 text-tome-brass transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i></div>
                         </button>
                         ${isOpen ? `<div class="p-2.5 space-y-1.5">${chapterKeys.map((ch, n) => {
                             const partOf = k => ((k || '').match(/^第.部/) || [''])[0], part = partOf(ch);
@@ -1130,7 +1168,7 @@ html,body{height:100%;margin:0;overflow:hidden}body{background:#2b1d16}
                             const isBookmarked = savedBook === bookKey && savedChapter === ch;
                             const safeCh = ch.replace(/'/g, "\\'");
                             return open + `<button onclick="navigate('reader', { bookKey: '${safeBookKey}', chapterTitle: '${safeCh}', restoreScroll: ${isBookmarked ? 'true' : 'false'} })" class="w-full bg-tome-paper hover:bg-tome-parchment/70 active:scale-[0.99] transition rounded-lg px-4 py-3 border border-tome-line flex items-center justify-between text-left gap-3">
-                                <div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-jp font-medium text-sm text-tome-ink">${ch.replace(/^第.部\s*/, '')}</span>${meta?.jaTitle ? `<span class="font-jp text-xs text-tome-sepia">― ${meta.jaTitle}</span>` : ''}${isBookmarked ? `<span class="font-jp text-[10px] px-1.5 py-0.5 rounded bg-tome-brass/20 text-tome-leather border border-tome-brass/40">しおり</span>` : ''}</div>${meta?.enTitle ? `<span class="font-serif italic text-xs text-tome-faded truncate block mt-0.5">${meta.enTitle}</span>` : ''}</div>
+                                <div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-jp font-medium text-sm text-tome-ink">${ch.replace(/^第.部\s*/, '')}</span>${meta?.jaTitle ? `<span class="font-jp text-xs text-tome-sepia">― ${meta.jaTitle}</span>` : ''}${isBookmarked ? `<span class="font-jp text-[10px] px-1.5 py-0.5 rounded bg-tome-brass/20 text-tome-leather border border-tome-brass/40">しおり</span>` : ''}</div>${meta?.enTitle ? `<span class="font-serif italic text-xs text-tome-faded  block mt-0.5">${meta.enTitle}</span>` : ''}</div>
                                 <i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded shrink-0"></i>
                             </button>` + close;
                         }).join('')}</div>` : ''}
@@ -1231,7 +1269,7 @@ if(i===parts.length-1)u.onend=()=>{if(current===btn)current=null};speechSynthesi
 window.sayQuestion=()=>{const s=state.studySession;if(!s)return;const it=s.items[s.currentIndex];stop();speak(s.mode==='grammar'?it.questionSentence:it.term,'auto')};
 function add(){document.querySelectorAll('#main-content p.font-serif, #main-content h2.font-display, #word-sheet-card span.text-xl').forEach(el=>{
 if(el.dataset.tts)return;el.dataset.tts='1';const t=el.textContent.trim();if(!/^[^\u3040-\u30ff\u4e00-\u9fff]*[A-Za-z][^\u3040-\u30ff\u4e00-\u9fff]*$/.test(t))return;
-const b=document.createElement('button');b.type='button';b.className='tts-btn';b.setAttribute('aria-label','読み上げ');b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';b.style.cssText='display:block;margin:2px 0;padding:8px 8px 8px 0;border:0;background:none;color:#777';
+const b=document.createElement('button');b.type='button';b.className='tts-btn';b.setAttribute('aria-label','読み上げ');b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 9H1v6h3l5 4z"/><path d="M12.5 9a4.5 4.5 0 0 1 0 6"/><path d="M16 6.5a9 9 0 0 1 0 11"/><path d="M19.5 4a13.5 13.5 0 0 1 0 16"/></svg>';b.style.cssText='display:block;margin:2px 0;padding:8px 8px 8px 0;border:0;background:none;color:#777';
 b.onclick=e=>{e.stopPropagation();speak(el.textContent,b)};el.after(b)})}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('tts-btn'))stop()},true);
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})();</script>
