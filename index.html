@@ -139,7 +139,8 @@ body{background:var(--brown)}
 #my-form .unit-btn{width:47%}
 #main-content p button{-webkit-user-select:text;user-select:text}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;padding:6px 2px 10px;font-size:13px}.cal span{line-height:30px;height:30px}.cal span.on{background:var(--brown);color:#fff;border-radius:999px}
-.cal-head{display:block;width:100%;text-align:left;padding:9px 12px;border-top:1px solid #d6c9a8;font-weight:600}.cal-head.year{border:0;font-size:18px;color:var(--brown)}</style><style>.paper-head{background:var(--brown)!important;color:#fff!important;box-shadow:none}</style></head>
+.cal-head{display:block;width:100%;text-align:left;padding:9px 12px;border-top:1px solid #d6c9a8;font-weight:600}.cal-head.year{border:0;font-size:18px;color:var(--brown)}</style><style>.paper-head{background:var(--brown)!important;color:#fff!important;box-shadow:none}</style><style>.cal span{height:42px!important;line-height:18px!important}.cal span em{display:block;height:18px;font-style:normal!important;font-weight:700;color:var(--red)}
+.cal-head.year{display:flex!important;justify-content:space-between;align-items:center;background:var(--brown);color:#fff!important;border-radius:8px;padding:14px 12px}</style></head>
 <body class="bg-[#14110E] min-h-screen flex items-center justify-center p-0 sm:p-4 font-serif text-tome-ink antialiased selection:bg-tome-brass/25 selection:text-tome-ink">
 
     <!-- 端末フレーム -->
@@ -189,6 +190,7 @@ body{background:var(--brown)}
         <button id="add-pop" onpointerdown="event.preventDefault()" onclick="openMyForm()">my単語帳へ登録</button>
         <div id="my-form">
             <label>単語<input id="my-word" style="width:100%;font-size:16px;padding:8px;margin:3px 0 8px;border:1px solid #998;border-radius:8px;background:#fff" autocapitalize="none"></label>
+            <label>和訳（正解）<input id="my-mean" style="width:100%;font-size:16px;padding:8px;margin:3px 0 8px;border:1px solid #998;border-radius:8px;background:#fff"></label>
             <label>品詞<select id="my-pos" style="width:100%;font-size:16px;padding:8px;margin:3px 0 8px;border:1px solid #998;border-radius:8px;background:#fff"><option>名</option><option>動</option><option>形</option><option>副</option><option>前</option><option>接</option><option>代</option><option>熟語</option><option>わからない</option></select></label>
             <label>例文<textarea id="my-en" rows="2" style="width:100%;font-size:16px;padding:8px;margin:3px 0 8px;border:1px solid #998;border-radius:8px;background:#fff"></textarea></label>
             <label>例文の和訳<textarea id="my-ja" rows="2" style="width:100%;font-size:16px;padding:8px;margin:3px 0 8px;border:1px solid #998;border-radius:8px;background:#fff"></textarea></label>
@@ -431,10 +433,10 @@ body{background:var(--brown)}
             return `<div class="space-y-3">${[2027, 2028, 2029].map(y => {
                 const yo = y === now.getFullYear(), months = !open('y' + y, yo) ? '' : Array.from({ length: 12 }, (_, m) => {
                     const k = `m${y}-${m}`, mo = yo && m === now.getMonth(), blank = (new Date(y, m, 1).getDay() + 6) % 7;
-                    const grid = !open(k, mo) ? '' : `<div class="cal">${['月','火','水','木','金','土','日'].map(x => `<small>${x}</small>`).join('')}${'<span></span>'.repeat(blank)}${Array.from({ length: new Date(y, m + 1, 0).getDate() }, (_, i) => { const on = set.has(dayStr(new Date(y, m, i + 1))); return `<span class="${on ? 'on' : ''}">${on ? '✓' : i + 1}</span>`; }).join('')}</div>`;
+                    const grid = !open(k, mo) ? '' : `<div class="cal">${['月','火','水','木','金','土','日'].map(x => `<small>${x}</small>`).join('')}${'<span></span>'.repeat(blank)}${Array.from({ length: new Date(y, m + 1, 0).getDate() }, (_, i) => { const on = set.has(dayStr(new Date(y, m, i + 1))); return `<span>${i + 1}<em>${on ? '✓' : ''}</em></span>`; }).join('')}</div>`;
                     return `<button class="cal-head" onclick="${toggle(k, mo)}">${m + 1}月</button>${grid}`;
                 }).join('');
-                return `<div class="rounded-xl p-2 bg-tome-vellum border border-tome-line"><button class="cal-head year" onclick="${toggle('y' + y, yo)}">${y}年</button>${months}</div>`;
+                return `<div class="rounded-xl p-2 bg-tome-vellum border border-tome-line"><button class="cal-head year" onclick="${toggle('y' + y, yo)}"><b>${y}年</b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(${open('y' + y, yo) ? 180 : 0}deg)"><path d="m6 9 6 6 6-6"/></svg></button>${months}</div>`;
             }).join('')}</div>`;
         }
 
@@ -452,21 +454,22 @@ body{background:var(--brown)}
             return `<div class="space-y-3">${list.length ? '' : '<p style="text-align:center">まだ登録がありません。本を読む画面で単語を長押しすると登録できます。</p>'}${list.slice().reverse().map(w => `<div class="rounded-xl p-4 bg-tome-vellum border border-tome-line">
                 <h2 class="font-display" style="font-size:24px;font-weight:700">${esc(w.word)}</h2><small>${esc(w.pos)}</small>
                 ${w.en ? `<p class="font-serif">${esc(w.en)}</p>` : ''}${w.ja ? `<p style="font-size:14px">${esc(w.ja)}</p>` : ''}
+                <label style="display:block;font-size:13px">和訳（正解）<input value="${esc(w.mean)}" onchange="setMyMeaning(${w.id}, this.value)" style="width:100%;font-size:16px;padding:8px;margin:3px 0 8px;border:1px solid #998;border-radius:8px;background:#fff"></label>
                 <button class="tool" style="font-size:12px;padding:4px 12px" onclick="deleteMyWord(${w.id})">削除</button></div>`).join('')}</div>`;
         }
         let picked = '';
         function closeMyForm() { document.getElementById('my-form').style.display = 'none'; document.getElementById('main-content').style.paddingBottom = ''; }
         function openMyForm() {
             document.getElementById('add-pop').style.display = 'none';
-            ['en', 'ja'].forEach(k => document.getElementById('my-' + k).value = '');
+            ['mean', 'en', 'ja'].forEach(k => document.getElementById('my-' + k).value = '');
             document.getElementById('my-word').value = picked; document.getElementById('my-pos').value = 'わからない';
             window.getSelection().removeAllRanges();
             document.getElementById('my-form').style.display = 'block'; document.getElementById('main-content').style.paddingBottom = '68vh';
         }
         function saveMyWord() {
             const v = k => document.getElementById('my-' + k).value.trim();
-            if (!v('word')) return showToast('単語を入力してください');
-            localStorage.setItem(MY_KEY, JSON.stringify([...myWords(), { id: Date.now(), word: v('word'), pos: v('pos'), en: v('en'), ja: v('ja') }]));
+            if (!v('word') || !v('mean')) return showToast('単語と和訳を入力してください');
+            localStorage.setItem(MY_KEY, JSON.stringify([...myWords(), { id: Date.now(), word: v('word'), pos: v('pos'), mean: v('mean'), en: v('en'), ja: v('ja') }]));
             closeMyForm(); showToast('my単語帳に登録しました');
         }
         document.addEventListener('selectionchange', () => {
@@ -954,7 +957,7 @@ body{background:var(--brown)}
             if (screen === 'calendar') title = 'カレンダー';
             if (screen === 'mywords') title = 'my単語帳';
             else if (screen === 'category') title = p.mode === 'grammar' ? '文法' : '単語';
-            else if (screen === 'subrange') { title = (p.mode === 'grammar' ? p.score : `Score ${p.score} (${p.range})`); badgeText = p.mode === 'grammar' ? '文法' : '単語'; }
+            else if (screen === 'subrange') { title = (p.mode === 'grammar' ? p.score : `${p.score === 'my' ? 'my単語帳' : 'Score ' + p.score} (${p.range})`); badgeText = p.mode === 'grammar' ? '文法' : '単語'; }
             else if (screen === 'review') { title = '復習'; badgeText = p.mode === 'grammar' ? '文法' : '単語'; }
             else if (screen === 'study') { title = p.title || (p.mode === 'grammar' ? '文法演習' : '単語演習'); badgeText = p.mode === 'grammar' ? '文法' : '単語'; }
             else if (screen === 'result') { title = '学習結果'; badgeText = state.studySession?.mode === 'grammar' ? '文法' : '単語'; }
@@ -978,7 +981,21 @@ body{background:var(--brown)}
             });
         }
 
+        let mySnapshot = null;
+        function syncMyWords() {
+            const raw = JSON.stringify(myWords());
+            if (raw === mySnapshot && vocabItems.some(x => x.score === 'my') === (raw !== '[]')) return;
+            mySnapshot = raw;
+            vocabItems = vocabItems.filter(x => x.score !== 'my').concat(myWords().map((w, i) => ({
+                id: 'my_' + w.id, score: 'my', no: i + 1, term: esc(w.word), pos: esc(w.pos), meaning: esc(w.mean) || '（和訳が未登録です）', noChoice: true,
+                examples: w.en ? [{ en: esc(w.en), ja: esc(w.ja) }] : [], options: [], answerIdx: 0
+            })));
+        }
+        function setMyMeaning(id, value) {
+            localStorage.setItem(MY_KEY, JSON.stringify(myWords().map(w => w.id === id ? { ...w, mean: value.trim() } : w))); showToast('和訳を保存しました');
+        }
         function render() {
+            syncMyWords();
             const main = document.getElementById('main-content');
             if (!main) return;
             updateChrome();
@@ -1106,7 +1123,7 @@ body{background:var(--brown)}
                     </div>
                     <div class="rounded-xl p-4 bg-tome-vellum border border-tome-line">
                         <div style="text-align:center;margin-bottom:12px"><b>クラウドのセーブを読み込む</b><p id="slot-info" style="font-size:13px"></p><button class="py-2.5 px-3 rounded-lg font-jp text-xs font-semibold border transition w-full bg-tome-paper text-tome-sepia border-tome-line" onclick="loadSlot()">ロード</button></div>
-                        <p style="font-size:12px">アプリの版：17</p>
+                        <p style="font-size:12px">アプリの版：18</p>
                     </div>
                 </div>`;
         }
@@ -1125,7 +1142,8 @@ body{background:var(--brown)}
 
         function renderCategoryScreen(mode) {
             if (mode === 'grammar') return renderThemeScreen();
-            const scores = ['500', '600', '700', '900'];
+            syncMyWords();
+            const scores = mode === 'vocab' ? ['500', '600', '700', '900', 'my'] : [];
             const source = mode === 'vocab' ? vocabItems : grammarItems;
             return `<div class="space-y-2.5 page-enter">${scores.map(level => {
                 const isOpen = state.openAccordions[level];
@@ -1133,7 +1151,7 @@ body{background:var(--brown)}
                 return `<div class="bg-tome-vellum rounded-xl border border-tome-line shadow-xs overflow-hidden">
                     <button onclick="toggleScoreAccordion('${level}')" class="paper-head w-full p-4 flex items-center justify-between text-left">
                         <div class="flex items-center gap-2.5">
-                            <span class="font-display font-semibold text-lg tracking-wide">Score ${level}</span>
+                            <span class="font-display font-semibold text-lg tracking-wide">${level === 'my' ? 'my単語帳' : 'Score ' + level}</span>
                             
                         </div>
                         <i data-lucide="chevron-down" class="w-4 h-4 text-tome-sepia transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}"></i>
@@ -1149,9 +1167,9 @@ body{background:var(--brown)}
                                 <i data-lucide="chevron-right" class="w-4 h-4 text-tome-faded"></i>
                             </div>
                         </button>`;
-                    }).join('')}</div>` : ''}
+                    }).join('')}${level === 'my' ? `<button class="tool" style="font-size:13px" onclick="navigate('mywords')">登録した単語の編集・削除</button>` : ''}</div>` : ''}
                 </div>`;
-            }).join('')}${mode === 'vocab' ? `<div class="rounded-xl border border-tome-line overflow-hidden"><button onclick="navigate('mywords')" class="paper-head w-full p-4 text-left font-semibold text-lg">my単語帳</button></div>` : ''}</div>`;
+            }).join('')}</div>`;
         }
 
         function renderSubrangeScreen(mode, score, range) {
@@ -1162,7 +1180,7 @@ body{background:var(--brown)}
             const units = grammar
                 ? [...lessons].map(([key, name]) => `<button onclick="startStudySession('grammar', '${score}', 'lesson', '${key}')" class="unit-btn wide">${name}</button>`)
                 : Array.from({ length: 10 }, (_, i) => { const s = start + i * 10, e = s + 9;
-                    return `<button onclick="startStudySession('vocab', 'Score ${score} · ${s}〜${e}', 'range', '${score}', ${s}, ${e})" class="unit-btn">${s}〜${e}</button>`; });
+                    return `<button onclick="startStudySession('vocab', '${score === 'my' ? 'my単語帳' : 'Score ' + score} · ${s}〜${e}', 'range', '${score}', ${s}, ${e})" class="unit-btn">${s}〜${e}</button>`; });
             return `<div class="units page-enter">
                 <button onclick="navigate('review', { mode: '${mode}', score: '${score}', range: '${range}' })" class="unit-btn review${grammar ? ' wide' : ''}">復習　${scope.filter(x => ids.has(x.id)).length}</button>
                 ${units.join('')}
@@ -1203,7 +1221,7 @@ body{background:var(--brown)}
             const synHtml = synonyms.length ? `<div class="syn"><b>類義語</b>${synonyms.map(m => `<div><span>${m[1]}</span><span>${m[2]}</span></div>`).join('')}</div>` : '';
             const progressPct = Math.round((currentNum / total) * 100);
             const isGrammar = session.mode === 'grammar';
-            const showChoicesUI = isGrammar ? true : state.showChoices;
+            const showChoicesUI = isGrammar ? true : state.showChoices && !item.noChoice;
 
             return `
             <div class="space-y-4 page-enter">
@@ -1212,7 +1230,7 @@ body{background:var(--brown)}
                         <span class="font-display text-sm text-tome-sepia shrink-0">${currentNum} / ${total}</span>
                         <div class="flex-1 h-1 bg-tome-line rounded-full overflow-hidden"><div class="h-full bg-tome-mahogany transition-all duration-300" style="width: ${progressPct}%"></div></div>
                     </div>
-                    ${!isGrammar ? `<button onclick="toggleShowChoices(${!state.showChoices})" class="px-2.5 py-1 rounded border font-jp text-[11px] transition shrink-0 ${state.showChoices ? 'bg-tome-vellum text-tome-ink border-tome-line' : 'bg-tome-leather text-tome-paper border-tome-leather'}">選択肢: ${state.showChoices ? 'あり' : 'なし'}</button>` : ''}
+                    ${!isGrammar && !item.noChoice ? `<button onclick="toggleShowChoices(${!state.showChoices})" class="px-2.5 py-1 rounded border font-jp text-[11px] transition shrink-0 ${state.showChoices ? 'bg-tome-vellum text-tome-ink border-tome-line' : 'bg-tome-leather text-tome-paper border-tome-leather'}">選択肢: ${state.showChoices ? 'あり' : 'なし'}</button>` : ''}
                 </div>
                 <div class="bg-tome-vellum rounded-xl p-5 border border-tome-line shadow-xs">
                     ${isGrammar ? `
