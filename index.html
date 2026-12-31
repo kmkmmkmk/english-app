@@ -139,7 +139,7 @@ body{background:var(--brown)}
 #my-form .unit-btn{width:47%}
 #main-content p button{-webkit-user-select:text;user-select:text}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;padding:6px 2px 10px;font-size:13px}.cal span{line-height:30px;height:30px}.cal span.on{background:var(--brown);color:#fff;border-radius:999px}
-.cal-head{display:block;width:100%;text-align:left;padding:9px 12px;border-top:1px solid #d6c9a8;font-weight:600}.cal-head.year{border:0;font-size:18px;color:var(--brown)}</style></head>
+.cal-head{display:block;width:100%;text-align:left;padding:9px 12px;border-top:1px solid #d6c9a8;font-weight:600}.cal-head.year{border:0;font-size:18px;color:var(--brown)}</style><style>.paper-head{background:var(--brown)!important;color:#fff!important;box-shadow:none}</style></head>
 <body class="bg-[#14110E] min-h-screen flex items-center justify-center p-0 sm:p-4 font-serif text-tome-ink antialiased selection:bg-tome-brass/25 selection:text-tome-ink">
 
     <!-- 端末フレーム -->
@@ -1081,19 +1081,6 @@ body{background:var(--brown)}
                 <div class="units"><button class="unit-btn review" onclick="saveSlot()">セーブ</button><button class="unit-btn" onclick="loadSlot()">ロード</button></div>
             </div></div>`;
         }
-        function exportRecords() {
-            const d = {}; RECORD_KEYS().forEach(k => { const v = localStorage.getItem(k); if (v !== null) d[k] = v; });
-            const t = document.getElementById('backup'); t.value = JSON.stringify(d); t.select();
-            navigator.clipboard?.writeText(t.value).then(() => showToast('コピーしました'), () => showToast('枠内を選んでコピーしてください'));
-        }
-        function importRecords() {
-            try {
-                const d = JSON.parse(document.getElementById('backup').value), keys = RECORD_KEYS();
-                if (!keys.some(k => k in d)) throw 0;
-                keys.forEach(k => { if (typeof d[k] === 'string') localStorage.setItem(k, d[k]); });
-                location.reload();
-            } catch (e) { showToast('記録の形式が違います'); }
-        }
         document.addEventListener('click', e => { if (e.target.closest('#app-header') && !e.target.closest('button')) document.getElementById('main-content').scrollTo({ top: 0, behavior: 'smooth' }); });
 
         function renderSettingsScreen() {
@@ -1115,13 +1102,11 @@ body{background:var(--brown)}
                 </div>
                 <div class="rounded-xl p-4 bg-tome-vellum border border-tome-line">
                         <b>文字サイズ</b>
-                        <div style="display:flex;gap:8px;margin-top:8px">${[['sm','小'],['md','中'],['lg','大']].map(([k,t]) => `<button onclick="setReaderFontSize('${k}')" class="tool ${state.readerFontSize === k ? 'on' : ''}" style="flex:1">${t}</button>`).join('')}</div>
+                        <div style="display:flex;gap:8px;margin-top:8px">${[['sm','小'],['md','中'],['lg','大']].map(([k,t]) => `<button onclick="setReaderFontSize('${k}')" class="py-2.5 px-3 rounded-lg font-jp text-xs font-semibold border transition ${state.readerFontSize === k ? 'bg-tome-leather text-tome-paper border-tome-leather' : 'bg-tome-paper text-tome-sepia border-tome-line'}" style="flex:1">${t}</button>`).join('')}</div>
                     </div>
                     <div class="rounded-xl p-4 bg-tome-vellum border border-tome-line">
-                        <div style="text-align:center;margin-bottom:12px"><b>クラウドのセーブを読み込む</b><p id="slot-info" style="font-size:13px"></p><button class="tool" onclick="loadSlot()">ロード</button></div>
-                        <p style="font-size:12px">アプリの版：14</p><b>学習記録の引き継ぎ</b>
-                        <textarea id="backup" rows="3" style="width:100%;font-size:16px;border:1px solid #998;margin:8px 0;background:#fff"></textarea>
-                        <button class="tool" onclick="exportRecords()">記録をコピー</button> <button class="tool" onclick="importRecords()">貼り付けた記録を復元</button>
+                        <div style="text-align:center;margin-bottom:12px"><b>クラウドのセーブを読み込む</b><p id="slot-info" style="font-size:13px"></p><button class="py-2.5 px-3 rounded-lg font-jp text-xs font-semibold border transition w-full bg-tome-paper text-tome-sepia border-tome-line" onclick="loadSlot()">ロード</button></div>
+                        <p style="font-size:12px">アプリの版：17</p>
                     </div>
                 </div>`;
         }
