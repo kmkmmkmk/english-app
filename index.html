@@ -201,6 +201,10 @@ body{background:var(--brown)}
                 <i data-lucide="feather" class="w-4 h-4"></i>
                 <span class="font-jp text-[11px] font-medium">文法</span>
             </button>
+            <button onclick="navigate('save')" data-nav="save" class="nav-item flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-lg transition text-tome-faded hover:text-tome-ink">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg>
+                <span class="font-jp text-[11px] font-medium">セーブ</span>
+            </button>
             <button onclick="navigate('books')" data-nav="books" class="nav-item flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-lg transition text-tome-faded hover:text-tome-ink">
                 <i data-lucide="book-open" class="w-4 h-4"></i>
                 <span class="font-jp text-[11px] font-medium">本を読む</span>
@@ -885,6 +889,7 @@ body{background:var(--brown)}
             let title = 'Baker Street English';
             let badgeText = '';
             if (screen === 'settings') title = '設定';
+            if (screen === 'save') title = 'セーブ';
             else if (screen === 'category') title = p.mode === 'grammar' ? '文法' : '単語';
             else if (screen === 'subrange') { title = (p.mode === 'grammar' ? p.score : `Score ${p.score} (${p.range})`); badgeText = p.mode === 'grammar' ? '文法' : '単語'; }
             else if (screen === 'review') { title = '復習'; badgeText = p.mode === 'grammar' ? '文法' : '単語'; }
@@ -922,6 +927,7 @@ body{background:var(--brown)}
 
             if (screen === 'home') main.innerHTML = renderHomeScreen();
             else if (screen === 'settings') main.innerHTML = renderSettingsScreen();
+            else if (screen === 'save') { main.innerHTML = renderSaveScreen(); refreshSlot(); }
             else if (screen === 'category') main.innerHTML = renderCategoryScreen(p.mode || 'vocab');
             else if (screen === 'subrange') main.innerHTML = renderSubrangeScreen(p.mode || 'vocab', p.score || '500', p.range || '1〜100');
             else if (screen === 'review') main.innerHTML = renderReviewScreen(p.mode || 'vocab');
@@ -964,6 +970,51 @@ body{background:var(--brown)}
             </div>`;
         }
 
+        const RECORD_KEYS = () => Object.values(STORAGE_KEYS).concat('bse_check_merged');
+        async function cloud(method, body) {
+            const r = await window.fetch('./cloud.json', { cache: 'no-cache' }).catch(() => null);
+            if (!r || !r.ok) throw new Error('初期設定がまだです（cloud.json.enc がありません）');
+            const c = JSON.parse(await r.text());
+            const res = await fetch(`https://api.github.com/repos/${c.user}/${c.repo}/contents/save.json`, { method, cache: 'no-store', headers: { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' }, body });
+            if (res.status === 404 && method === 'GET') return null;
+            if (!res.ok) throw new Error(res.status === 401 ? 'トークンが無効か期限切れです' : '通信に失敗しました（' + res.status + '）');
+            return res.json();
+        }
+        const fromB64 = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0))));
+        const toB64 = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
+        let slotBusy = false, loadArmed = false;
+        function slotText(t) { const el = document.getElementById('slot-info'); if (el) el.textContent = t; }
+        async function refreshSlot() {
+            loadArmed = false;
+            try { const f = await cloud('GET'); slotText(f ? 'セーブ日時：' + new Date(fromB64(f.content).savedAt).toLocaleString('ja-JP') : 'まだセーブがありません'); }
+            catch (e) { slotText(e.message); }
+        }
+        async function saveSlot() {
+            if (slotBusy) return; slotBusy = true; loadArmed = false; slotText('セーブ中…');
+            try {
+                const records = {}; RECORD_KEYS().forEach(k => { const v = localStorage.getItem(k); if (v !== null) records[k] = v; });
+                const old = await cloud('GET'), savedAt = Date.now();
+                await cloud('PUT', JSON.stringify({ message: 'save', content: toB64({ savedAt, records }), sha: old ? old.sha : undefined }));
+                slotText('セーブしました：' + new Date(savedAt).toLocaleString('ja-JP'));
+            } catch (e) { slotText(e.message); } finally { slotBusy = false; }
+        }
+        async function loadSlot() {
+            if (slotBusy) return;
+            if (!loadArmed) { loadArmed = true; slotText('今の記録を上書きします。よければもう一度「ロード」を押してください'); return; }
+            slotBusy = true; loadArmed = false; slotText('ロード中…');
+            try {
+                const f = await cloud('GET'); if (!f) throw new Error('まだセーブがありません');
+                const { records } = fromB64(f.content);
+                RECORD_KEYS().forEach(k => { if (typeof records[k] === 'string') localStorage.setItem(k, records[k]); });
+                location.reload();
+            } catch (e) { slotText(e.message); slotBusy = false; }
+        }
+        function renderSaveScreen() {
+            return `<div class="page-enter"><div class="rounded-xl p-4 bg-tome-vellum border border-tome-line" style="text-align:center">
+                <p id="slot-info" style="min-height:3.5em">確認中…</p>
+                <div class="units"><button class="unit-btn review" onclick="saveSlot()">セーブ</button><button class="unit-btn" onclick="loadSlot()">ロード</button></div>
+            </div></div>`;
+        }
         function exportRecords() {
             const d = {}; Object.values(STORAGE_KEYS).concat('bse_check_merged').forEach(k => { const v = localStorage.getItem(k); if (v !== null) d[k] = v; });
             const t = document.getElementById('backup'); t.value = JSON.stringify(d); t.select();
@@ -1001,7 +1052,7 @@ body{background:var(--brown)}
                         <div style="display:flex;gap:8px;margin-top:8px">${[['sm','小'],['md','中'],['lg','大']].map(([k,t]) => `<button onclick="setReaderFontSize('${k}')" class="tool ${state.readerFontSize === k ? 'on' : ''}" style="flex:1">${t}</button>`).join('')}</div>
                     </div>
                     <div class="rounded-xl p-4 bg-tome-vellum border border-tome-line">
-                        <p style="font-size:12px">アプリの版：12</p><b>学習記録の引き継ぎ</b>
+                        <p style="font-size:12px">アプリの版：13</p><b>学習記録の引き継ぎ</b>
                         <textarea id="backup" rows="3" style="width:100%;font-size:16px;border:1px solid #998;margin:8px 0;background:#fff"></textarea>
                         <button class="tool" onclick="exportRecords()">記録をコピー</button> <button class="tool" onclick="importRecords()">貼り付けた記録を復元</button>
                     </div>
@@ -1323,7 +1374,13 @@ $('lf').onsubmit=e=>{e.preventDefault();unlock($('lp').value.trim())};
 addEventListener('load',()=>{let s;try{s=localStorage.getItem('bse_pw')}catch(e){}if(s)unlock(s)})})();</script>
 <script id="tts">(()=>{if(!('speechSynthesis' in window))return;let current=null;
 const stop=()=>{current=null;if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()};
-function speak(text,btn){const same=current===btn;stop();if(same)return;current=btn;
+let clip=null;
+function playback(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+if(!clip){const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
+clip=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));clip.setAttribute('playsinline','')}
+clip.play().catch(()=>{})}
+function speak(text,btn){playback();const same=current===btn;stop();if(same)return;current=btn;
 const parts=text.replace(/\(\s*\)/g,' blank ').match(/[^.!?;]+[.!?;]*["”’]?/g)||[text];
 const voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='en-US');
 parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='en-US';u.rate=0.9;if(voice)u.voice=voice;
