@@ -134,7 +134,12 @@ body{background:var(--brown)}
 .units{display:flex;flex-direction:column;align-items:center;gap:14px}
 .unit-btn{width:180px;min-height:42px;padding:8px 18px;border:1px solid var(--brown);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;line-height:1.5}
 .unit-btn.wide{width:280px}.unit-btn.review{background:var(--brown);color:#fff;margin-bottom:8px}
-#app-header{position:sticky!important;top:0;left:0;width:100%;flex-shrink:0;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style></head>
+#app-header{position:sticky!important;top:0;left:0;width:100%;flex-shrink:0;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style><style>#add-pop{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;padding:12px 22px;border-radius:999px;background:var(--brown);color:#fff;box-shadow:0 4px 12px #0005;white-space:nowrap}
+#my-form{display:none;position:fixed;left:0;right:0;bottom:0;max-height:66vh;overflow:auto;z-index:70;background:var(--card);border-top:2px solid var(--brown);border-radius:16px 16px 0 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));font-size:13px;box-shadow:0 -4px 16px #0003}
+#my-form .unit-btn{width:47%}
+#main-content p button{-webkit-user-select:text;user-select:text}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;padding:6px 2px 10px;font-size:13px}.cal span{line-height:30px;height:30px}.cal span.on{background:var(--brown);color:#fff;border-radius:999px}
+.cal-head{display:block;width:100%;text-align:left;padding:9px 12px;border-top:1px solid #d6c9a8;font-weight:600}.cal-head.year{border:0;font-size:18px;color:var(--brown)}</style></head>
 <body class="bg-[#14110E] min-h-screen flex items-center justify-center p-0 sm:p-4 font-serif text-tome-ink antialiased selection:bg-tome-brass/25 selection:text-tome-ink">
 
     <!-- 端末フレーム -->
@@ -181,6 +186,14 @@ body{background:var(--brown)}
             </div>
         </div>
 
+        <button id="add-pop" onpointerdown="event.preventDefault()" onclick="openMyForm()">my単語帳へ登録</button>
+        <div id="my-form">
+            <label>単語<input id="my-word" style="width:100%;font-size:16px;padding:8px;margin:3px 0 8px;border:1px solid #998;border-radius:8px;background:#fff" autocapitalize="none"></label>
+            <label>品詞<select id="my-pos" style="width:100%;font-size:16px;padding:8px;margin:3px 0 8px;border:1px solid #998;border-radius:8px;background:#fff"><option>名</option><option>動</option><option>形</option><option>副</option><option>前</option><option>接</option><option>代</option><option>熟語</option><option>わからない</option></select></label>
+            <label>例文<textarea id="my-en" rows="2" style="width:100%;font-size:16px;padding:8px;margin:3px 0 8px;border:1px solid #998;border-radius:8px;background:#fff"></textarea></label>
+            <label>例文の和訳<textarea id="my-ja" rows="2" style="width:100%;font-size:16px;padding:8px;margin:3px 0 8px;border:1px solid #998;border-radius:8px;background:#fff"></textarea></label>
+            <button class="unit-btn review" onclick="saveMyWord()">登録</button> <button class="unit-btn" onclick="closeMyForm()">閉じる</button>
+        </div>
         <div id="side-bar"><span></span></div>
         <!-- トースト通知 -->
         <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-tome-leather text-tome-paper border border-tome-brass/50 font-jp text-xs px-4 py-2 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap">
@@ -201,13 +214,14 @@ body{background:var(--brown)}
                 <i data-lucide="feather" class="w-4 h-4"></i>
                 <span class="font-jp text-[11px] font-medium">文法</span>
             </button>
-            <button onclick="navigate('save')" data-nav="save" class="nav-item flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-lg transition text-tome-faded hover:text-tome-ink">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg>
-                <span class="font-jp text-[11px] font-medium">セーブ</span>
-            </button>
+            
             <button onclick="navigate('books')" data-nav="books" class="nav-item flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-lg transition text-tome-faded hover:text-tome-ink">
                 <i data-lucide="book-open" class="w-4 h-4"></i>
                 <span class="font-jp text-[11px] font-medium">本を読む</span>
+            </button>
+            <button onclick="saveSlot()" data-nav="save" class="nav-item flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-lg transition text-tome-faded hover:text-tome-ink">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg>
+                <span class="font-jp text-[11px] font-medium">セーブ</span>
             </button>
         </nav>
 
@@ -361,7 +375,6 @@ body{background:var(--brown)}
                     const parsed = JSON.parse(savedStreak);
                     if (typeof parsed.count === 'number') state.streak = parsed;
                 }
-                updateDailyStreak();
                 if (!localStorage.getItem('bse_check_merged')) { ['vocab', 'grammar'].forEach(k => state.checked[k] = [...new Set([...(state.checked[k] || []), ...(state.mistakes[k] || [])])]); saveProgress(); localStorage.setItem('bse_check_merged', '1'); }
             } catch (e) {}
         }
@@ -386,40 +399,83 @@ body{background:var(--brown)}
 
         function weekKey(d) { d = new Date(d); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.toDateString(); }
         function localDay(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
-        function weekDays() {
-            const s = state.streak, none = [false, false, false, false, false, false, false];
-            if (!s.lastDate || weekKey(localDay(s.lastDate)) !== weekKey(new Date())) return none;
-            if (s.week !== weekKey(new Date())) { none[(localDay(s.lastDate).getDay() + 6) % 7] = true; return none; }
-            return s.daysCompleted || none;
+        function dayStr(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+        function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+        function studyDates() {
+            const s = state.streak;
+            if (!Array.isArray(s.dates)) {
+                const set = new Set();
+                if (s.lastDate) for (let i = 0; i < (s.count || 1); i++) set.add(dayStr(addDays(localDay(s.lastDate), -i)));
+                if (s.week && s.daysCompleted) s.daysCompleted.forEach((v, i) => { if (v) set.add(dayStr(addDays(new Date(s.week), i))); });
+                s.dates = [...set].sort();
+            }
+            return s.dates;
         }
-
+        function weekDays() { const set = new Set(studyDates()), mon = new Date(weekKey(new Date())); return [0, 1, 2, 3, 4, 5, 6].map(i => set.has(dayStr(addDays(mon, i)))); }
+        function streakCount() {
+            const set = new Set(studyDates()); let d = new Date(), n = 0;
+            if (!set.has(dayStr(d))) d = addDays(d, -1);
+            while (set.has(dayStr(d))) { n++; d = addDays(d, -1); }
+            return n;
+        }
         function updateDailyStreak() {
-            const now = new Date();
-            const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-            if (state.streak.lastDate === todayStr) return;
-
-            const dayIdx = (now.getDay() + 6) % 7;
-            state.streak.daysCompleted = weekDays().slice();
-            if (state.streak.lastDate) {
-                const prev = new Date(state.streak.lastDate);
-                const diffDays = Math.floor((new Date(todayStr) - prev) / (1000 * 60 * 60 * 24));
-                if (diffDays === 1) {
-                    state.streak.count += 1;
-                } else if (diffDays > 1) {
-                    state.streak.count = 1;
-                    state.streak.daysCompleted = [false, false, false, false, false, false, false];
-                }
-            }
-            if (!Array.isArray(state.streak.daysCompleted) || state.streak.daysCompleted.length !== 7) {
-                state.streak.daysCompleted = [false, false, false, false, false, false, false];
-            }
-            state.streak.daysCompleted[dayIdx] = true;
-            state.streak.lastDate = todayStr;
-            state.streak.week = weekKey(now);
-            try {
-                localStorage.setItem(STORAGE_KEYS.streak, JSON.stringify(state.streak));
-            } catch (e) {}
+            const today = dayStr(new Date()), dates = studyDates();
+            if (dates.includes(today)) return;
+            dates.push(today); state.streak.lastDate = today; state.streak.count = streakCount();
+            try { localStorage.setItem(STORAGE_KEYS.streak, JSON.stringify(state.streak)); } catch (e) {}
         }
+
+        function renderCalendarScreen() {
+            const set = new Set(studyDates()), now = new Date(), open = (k, d) => state.openAccordions[k] ?? d;
+            const toggle = (k, d) => `state.openAccordions['${k}'] = ${!open(k, d)}; render()`;
+            return `<div class="space-y-3">${[2027, 2028, 2029].map(y => {
+                const yo = y === now.getFullYear(), months = !open('y' + y, yo) ? '' : Array.from({ length: 12 }, (_, m) => {
+                    const k = `m${y}-${m}`, mo = yo && m === now.getMonth(), blank = (new Date(y, m, 1).getDay() + 6) % 7;
+                    const grid = !open(k, mo) ? '' : `<div class="cal">${['月','火','水','木','金','土','日'].map(x => `<small>${x}</small>`).join('')}${'<span></span>'.repeat(blank)}${Array.from({ length: new Date(y, m + 1, 0).getDate() }, (_, i) => { const on = set.has(dayStr(new Date(y, m, i + 1))); return `<span class="${on ? 'on' : ''}">${on ? '✓' : i + 1}</span>`; }).join('')}</div>`;
+                    return `<button class="cal-head" onclick="${toggle(k, mo)}">${m + 1}月</button>${grid}`;
+                }).join('');
+                return `<div class="rounded-xl p-2 bg-tome-vellum border border-tome-line"><button class="cal-head year" onclick="${toggle('y' + y, yo)}">${y}年</button>${months}</div>`;
+            }).join('')}</div>`;
+        }
+
+        // my単語帳
+        const MY_KEY = 'bse_mywords';
+        const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        function myWords() { try { return JSON.parse(localStorage.getItem(MY_KEY)) || []; } catch (e) { return []; } }
+        let armedDelete = null;
+        function deleteMyWord(id) {
+            if (armedDelete !== id) { armedDelete = id; showToast('もう一度「削除」を押すと消えます'); return; }
+            localStorage.setItem(MY_KEY, JSON.stringify(myWords().filter(w => w.id !== id))); armedDelete = null; render();
+        }
+        function renderMyWordsScreen() {
+            const list = myWords();
+            return `<div class="space-y-3">${list.length ? '' : '<p style="text-align:center">まだ登録がありません。本を読む画面で単語を長押しすると登録できます。</p>'}${list.slice().reverse().map(w => `<div class="rounded-xl p-4 bg-tome-vellum border border-tome-line">
+                <h2 class="font-display" style="font-size:24px;font-weight:700">${esc(w.word)}</h2><small>${esc(w.pos)}</small>
+                ${w.en ? `<p class="font-serif">${esc(w.en)}</p>` : ''}${w.ja ? `<p style="font-size:14px">${esc(w.ja)}</p>` : ''}
+                <button class="tool" style="font-size:12px;padding:4px 12px" onclick="deleteMyWord(${w.id})">削除</button></div>`).join('')}</div>`;
+        }
+        let picked = '';
+        function closeMyForm() { document.getElementById('my-form').style.display = 'none'; document.getElementById('main-content').style.paddingBottom = ''; }
+        function openMyForm() {
+            document.getElementById('add-pop').style.display = 'none';
+            ['en', 'ja'].forEach(k => document.getElementById('my-' + k).value = '');
+            document.getElementById('my-word').value = picked; document.getElementById('my-pos').value = 'わからない';
+            window.getSelection().removeAllRanges();
+            document.getElementById('my-form').style.display = 'block'; document.getElementById('main-content').style.paddingBottom = '68vh';
+        }
+        function saveMyWord() {
+            const v = k => document.getElementById('my-' + k).value.trim();
+            if (!v('word')) return showToast('単語を入力してください');
+            localStorage.setItem(MY_KEY, JSON.stringify([...myWords(), { id: Date.now(), word: v('word'), pos: v('pos'), en: v('en'), ja: v('ja') }]));
+            closeMyForm(); showToast('my単語帳に登録しました');
+        }
+        document.addEventListener('selectionchange', () => {
+            const sel = window.getSelection(), t = String(sel).trim(), pop = document.getElementById('add-pop');
+            if (!pop) return;
+            const ok = state.currentScreen === 'reader' && document.getElementById('my-form').style.display !== 'block' && /[A-Za-z]/.test(t) && t.split(/\s+/).length <= 4 && document.getElementById('main-content').contains(sel.anchorNode);
+            if (ok) picked = t.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
+            pop.style.display = ok ? 'block' : 'none';
+        });
 
         function saveBookmark(bookKey, chapterTitle, scrollTop) {
             state.readerBookmark = {
@@ -626,6 +682,7 @@ body{background:var(--brown)}
 
         function navigate(screen, params = {}) {
             forward.length = 0;
+            if (screen === 'reader') updateDailyStreak();
             closeWordSheet();
             state.history.push({ screen: state.currentScreen, params: { ...state.params } });
             state.currentScreen = screen;
@@ -660,7 +717,7 @@ body{background:var(--brown)}
         let touch = null;
         document.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null; }, { passive: true });
         document.addEventListener('touchend', e => {
-            if (!touch || document.getElementById('lock')) return;
+            if (!touch || document.getElementById('lock') || String(window.getSelection()) || e.target.closest('#my-form')) return;
             const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y, quick = Date.now() - touch.t < 700; touch = null;
             if (!quick || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;
             if (dx > 0 && state.currentScreen !== 'home') { forward.push({ screen: state.currentScreen, params: { ...state.params } }); goBack(); }
@@ -740,6 +797,7 @@ body{background:var(--brown)}
         }
 
         function applyResult(session, item, ok) {
+            updateDailyStreak();
             const m = state.mistakes[session.mode], c = state.checked[session.mode];
             if (!ok) { if (!m.includes(item.id)) m.push(item.id); if (!c.includes(item.id)) c.push(item.id); }
             else if (session.filterType === 'mistakes' || session.filterType === 'checked') state.mistakes[session.mode] = m.filter(x => x !== item.id);
@@ -876,6 +934,7 @@ body{background:var(--brown)}
             if (sheet) sheet.classList.add('hidden');
         }
 
+        let lastWhere = '';
         function updateChrome() {
             const backBtn = document.getElementById('back-btn');
             const headerTitle = document.getElementById('header-title');
@@ -888,8 +947,12 @@ body{background:var(--brown)}
 
             let title = 'Baker Street English';
             let badgeText = '';
+            const where = screen + (p.chapterTitle || '') + (p.bookKey || '');
+            if (where !== lastWhere) { lastWhere = where; window.stopSpeech?.(); if (document.getElementById('my-form')) { closeMyForm(); document.getElementById('add-pop').style.display = 'none'; } }
             if (screen === 'settings') title = '設定';
             if (screen === 'save') title = 'セーブ';
+            if (screen === 'calendar') title = 'カレンダー';
+            if (screen === 'mywords') title = 'my単語帳';
             else if (screen === 'category') title = p.mode === 'grammar' ? '文法' : '単語';
             else if (screen === 'subrange') { title = (p.mode === 'grammar' ? p.score : `Score ${p.score} (${p.range})`); badgeText = p.mode === 'grammar' ? '文法' : '単語'; }
             else if (screen === 'review') { title = '復習'; badgeText = p.mode === 'grammar' ? '文法' : '単語'; }
@@ -927,6 +990,8 @@ body{background:var(--brown)}
 
             if (screen === 'home') main.innerHTML = renderHomeScreen();
             else if (screen === 'settings') main.innerHTML = renderSettingsScreen();
+            else if (screen === 'calendar') main.innerHTML = renderCalendarScreen();
+            else if (screen === 'mywords') main.innerHTML = renderMyWordsScreen();
             else if (screen === 'save') { main.innerHTML = renderSaveScreen(); refreshSlot(); }
             else if (screen === 'category') main.innerHTML = renderCategoryScreen(p.mode || 'vocab');
             else if (screen === 'subrange') main.innerHTML = renderSubrangeScreen(p.mode || 'vocab', p.score || '500', p.range || '1〜100');
@@ -948,8 +1013,9 @@ body{background:var(--brown)}
                     <div class="flex items-baseline justify-between">
                         
                         <div class="flex items-baseline gap-1.5">
+                            <button onclick="navigate('calendar')" aria-label="カレンダー" style="align-self:center;padding:4px 8px 4px 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
                             <span class="font-jp text-xs text-tome-sepia">連続学習</span>
-                            <span class="font-display text-3xl font-semibold text-tome-ink leading-none">${state.streak.count}</span>
+                            <span class="font-display text-3xl font-semibold text-tome-ink leading-none">${streakCount()}</span>
                             <span class="font-jp text-xs text-tome-sepia">日</span>
                         </div>
                     </div>
@@ -970,7 +1036,7 @@ body{background:var(--brown)}
             </div>`;
         }
 
-        const RECORD_KEYS = () => Object.values(STORAGE_KEYS).concat('bse_check_merged');
+        const RECORD_KEYS = () => Object.values(STORAGE_KEYS).concat('bse_check_merged', 'bse_mywords');
         async function cloud(method, body) {
             const r = await window.fetch('./cloud.json', { cache: 'no-cache' }).catch(() => null);
             if (!r || !r.ok) throw new Error('初期設定がまだです（cloud.json.enc がありません）');
@@ -983,7 +1049,7 @@ body{background:var(--brown)}
         const fromB64 = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0))));
         const toB64 = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
         let slotBusy = false, loadArmed = false;
-        function slotText(t) { const el = document.getElementById('slot-info'); if (el) el.textContent = t; }
+        function slotText(t) { const el = document.getElementById('slot-info'); if (el) el.textContent = t; showToast(t); }
         async function refreshSlot() {
             loadArmed = false;
             try { const f = await cloud('GET'); slotText(f ? 'セーブ日時：' + new Date(fromB64(f.content).savedAt).toLocaleString('ja-JP') : 'まだセーブがありません'); }
@@ -1016,13 +1082,13 @@ body{background:var(--brown)}
             </div></div>`;
         }
         function exportRecords() {
-            const d = {}; Object.values(STORAGE_KEYS).concat('bse_check_merged').forEach(k => { const v = localStorage.getItem(k); if (v !== null) d[k] = v; });
+            const d = {}; RECORD_KEYS().forEach(k => { const v = localStorage.getItem(k); if (v !== null) d[k] = v; });
             const t = document.getElementById('backup'); t.value = JSON.stringify(d); t.select();
             navigator.clipboard?.writeText(t.value).then(() => showToast('コピーしました'), () => showToast('枠内を選んでコピーしてください'));
         }
         function importRecords() {
             try {
-                const d = JSON.parse(document.getElementById('backup').value), keys = Object.values(STORAGE_KEYS).concat('bse_check_merged');
+                const d = JSON.parse(document.getElementById('backup').value), keys = RECORD_KEYS();
                 if (!keys.some(k => k in d)) throw 0;
                 keys.forEach(k => { if (typeof d[k] === 'string') localStorage.setItem(k, d[k]); });
                 location.reload();
@@ -1052,7 +1118,8 @@ body{background:var(--brown)}
                         <div style="display:flex;gap:8px;margin-top:8px">${[['sm','小'],['md','中'],['lg','大']].map(([k,t]) => `<button onclick="setReaderFontSize('${k}')" class="tool ${state.readerFontSize === k ? 'on' : ''}" style="flex:1">${t}</button>`).join('')}</div>
                     </div>
                     <div class="rounded-xl p-4 bg-tome-vellum border border-tome-line">
-                        <p style="font-size:12px">アプリの版：13</p><b>学習記録の引き継ぎ</b>
+                        <div style="text-align:center;margin-bottom:12px"><b>クラウドのセーブを読み込む</b><p id="slot-info" style="font-size:13px"></p><button class="tool" onclick="loadSlot()">ロード</button></div>
+                        <p style="font-size:12px">アプリの版：14</p><b>学習記録の引き継ぎ</b>
                         <textarea id="backup" rows="3" style="width:100%;font-size:16px;border:1px solid #998;margin:8px 0;background:#fff"></textarea>
                         <button class="tool" onclick="exportRecords()">記録をコピー</button> <button class="tool" onclick="importRecords()">貼り付けた記録を復元</button>
                     </div>
@@ -1099,7 +1166,7 @@ body{background:var(--brown)}
                         </button>`;
                     }).join('')}</div>` : ''}
                 </div>`;
-            }).join('')}</div>`;
+            }).join('')}${mode === 'vocab' ? `<div class="rounded-xl border border-tome-line overflow-hidden"><button onclick="navigate('mywords')" class="paper-head w-full p-4 text-left font-semibold text-lg">my単語帳</button></div>` : ''}</div>`;
         }
 
         function renderSubrangeScreen(mode, score, range) {
@@ -1380,17 +1447,18 @@ if(!clip){const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>[
 w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);
 clip=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));clip.setAttribute('playsinline','')}
 clip.play().catch(()=>{})}
-function speak(text,btn){playback();const same=current===btn;stop();if(same)return;current=btn;
+function speak(text,btn){playback();const same=current===text&&(speechSynthesis.speaking||speechSynthesis.pending);stop();if(same)return;current=text;
 const parts=text.replace(/\(\s*\)/g,' blank ').match(/[^.!?;]+[.!?;]*["”’]?/g)||[text];
-const voice=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-')==='en-US');
-parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='en-US';u.rate=0.9;if(voice)u.voice=voice;
-if(i===parts.length-1)u.onend=()=>{if(current===btn)current=null};speechSynthesis.speak(u)})}
+const en=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
+const voice=['Daniel','Arthur','Aaron','Alex','Evan','Nathan','Tom','Reed','Eddy','Rishi','Fred'].map(n=>en.find(v=>v.name.startsWith(n))).find(Boolean);
+parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='en-GB';u.rate=0.9;if(voice){u.voice=voice;u.lang=voice.lang}else u.pitch=0.7;
+if(i===parts.length-1)u.onend=()=>{if(current===text)current=null};speechSynthesis.speak(u)})}
 window.sayQuestion=()=>{const s=state.studySession;if(!s)return;const it=s.items[s.currentIndex];stop();speak(s.mode==='grammar'?it.questionSentence:it.term,'auto')};
+window.stopSpeech=stop;speechSynthesis.getVoices();
 function add(){document.querySelectorAll('#main-content p.font-serif, #main-content h2.font-display, #word-sheet-card span.text-xl').forEach(el=>{
 if(el.dataset.tts)return;el.dataset.tts='1';const t=el.textContent.trim();if(!/^[^\u3040-\u30ff\u4e00-\u9fff]*[A-Za-z][^\u3040-\u30ff\u4e00-\u9fff]*$/.test(t))return;
 const b=document.createElement('button');b.type='button';b.className='tts-btn';b.setAttribute('aria-label','読み上げ');b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 4 9H1v6h3l5 4z"/><path d="M12.5 9a4.5 4.5 0 0 1 0 6"/><path d="M16 6.5a9 9 0 0 1 0 11"/><path d="M19.5 4a13.5 13.5 0 0 1 0 16"/></svg>';b.style.cssText='display:block;margin:2px 0;padding:8px 8px 8px 0;border:0;background:none;color:#777';
 b.onclick=e=>{e.stopPropagation();speak(el.textContent,b)};el.after(b)})}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.classList.contains('tts-btn'))stop()},true);
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})();</script>
 </body>
 </html>
